@@ -1,44 +1,4 @@
-```html
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<title>HAVEN 2.0 — Download Page</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a0a0d; color: #f5f1e8; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .container { max-width: 560px; width: 100%; background: #16161f; border: 1px solid #2a2a38; border-radius: 16px; padding: 40px 30px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-  h1 { font-size: 28px; background: linear-gradient(135deg, #f0d878, #d4af37, #8f7326); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; letter-spacing: 2px; }
-  p.sub { color: #a8a8b3; font-size: 14px; margin-bottom: 25px; }
-  button { padding: 16px 36px; background: linear-gradient(135deg, #f0d878, #d4af37); color: #000; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; letter-spacing: 1px; cursor: pointer; transition: 0.25s; box-shadow: 0 6px 20px rgba(212,175,55,0.4); }
-  button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,175,55,0.6); }
-  #status { color: #25d366; font-size: 14px; margin-top: 20px; font-weight: 600; min-height: 20px; }
-  .info { background: #0a0a0d; border: 1px solid #2a2a38; border-radius: 10px; padding: 18px 20px; margin-top: 25px; text-align: left; font-size: 13px; color: #a8a8b3; line-height: 1.8; }
-  .info strong { color: #d4af37; display: block; margin-bottom: 8px; font-size: 14px; }
-  .info ul { padding-left: 18px; }
-</style>
-</head>
-<body>
-<div class="container">
-  <h1>🏆 HAVEN 2.0</h1>
-  <p class="sub">Smart Hybrid E-Commerce System</p>
-  <button id="dl-btn">⬇️ Download Updated index.html</button>
-  <p id="status"></p>
-  <div class="info">
-    <strong>📌 নতুন কী কী যুক্ত হলো:</strong>
-    <ul>
-      <li>মোবাইলে ২ কলামের প্রোডাক্ট গ্রিড</li>
-      <li>WhatsApp অর্ডারে নাম-ফোন-ঠিকানা ফর্ম</li>
-      <li>অ্যাডমিন প্যানেলে লাইভ অ্যানালিটিক্স</li>
-      <li>প্রোডাক্ট স্টক ম্যানেজমেন্ট</li>
-      <li>স্কেলেটন লোডিং অ্যানিমেশন</li>
-      <li>অর্ডার স্ট্যাটাস আপডেট</li>
-    </ul>
-  </div>
-</div>
-
-<!-- HAVEN 2.0 FULL CODE -->
-<script type="text/plain" id="haven-code">
+html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -62,6 +22,7 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
   button { font-family: inherit; cursor: pointer; border: none; }
+
   .topbar { background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark)); color: #1a1a1a; font-size: 12px; text-align: center; padding: 6px; font-weight: 600; letter-spacing: 2px; }
 
   header.main-header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,13,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
@@ -97,7 +58,7 @@
   .section-title .divider { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 12px auto; }
   .section-title p { color: var(--muted); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
 
-  /* --- UPDATED GRID FOR MOBILE 2-COLUMNS --- */
+  /* 2-COLUMN MOBILE GRID */
   .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
   .product-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: 0.35s; position: relative; }
   .product-card:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(212,175,55,0.15); }
@@ -121,13 +82,10 @@
     .price-old { font-size: 11px; }
     .cat-label { font-size: 9px; }
   }
-
-  /* --- SKELETON LOADER --- */
+ /* SKELETON LOADER */
   .skeleton { background: linear-gradient(90deg, #16161f 25%, #2a2a38 50%, #16161f 75%); background-size: 200% 100%; animation: loading 1.5s infinite; border-radius: 8px; }
   @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   .skeleton-card { height: 320px; border-radius: 14px; }
-  .skeleton-title { height: 20px; width: 70%; margin-bottom: 10px; }
-  .skeleton-price { height: 16px; width: 40%; }
 
   .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
   .empty-state i { font-size: 48px; color: var(--gold); opacity: 0.5; margin-bottom: 15px; display: block; }
@@ -155,7 +113,7 @@
   .float-wa:hover { transform: scale(1.08); }
   @keyframes pulse { 0%,100% { box-shadow: 0 8px 25px rgba(37,211,102,0.5); } 50% { box-shadow: 0 8px 35px rgba(37,211,102,0.8); } }
 
-  /* --- STICKY CHECKOUT BAR --- */
+  /* STICKY CHECKOUT BAR */
   .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(22, 22, 31, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--gold); padding: 12px 20px; display: none; justify-content: space-between; align-items: center; z-index: 90; box-shadow: 0 -5px 20px rgba(0,0,0,0.5); }
   .sticky-bar.show { display: flex; }
   .sticky-info { display: flex; flex-direction: column; }
@@ -212,7 +170,7 @@
   .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--cream); font-family: inherit; font-size: 14px; outline: none; }
   .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
   .form-group textarea { resize: vertical; min-height: 70px; }
-  .admin-modal { max-width: 1000px; padding: 0; }
+ .admin-modal { max-width: 1000px; padding: 0; }
   .admin-header { padding: 24px 30px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .admin-header h2 { font-size: 26px; }
   .admin-header h2 i { color: var(--gold); margin-right: 10px; }
@@ -426,33 +384,18 @@
       </div>
       <div class="admin-body">
         
-        <!-- ANALYTICS TAB -->
         <div class="admin-pane" id="pane-analytics">
           <h3 style="margin-bottom:16px;color:var(--gold);font-size:20px;">Live Store Analytics</h3>
           <div class="stats-grid">
-            <div class="stat-card">
-              <h4>Total Visits</h4>
-              <div class="val" id="statVisits">0</div>
-            </div>
-            <div class="stat-card">
-              <h4>Unique Visitors</h4>
-              <div class="val" id="statUnique">0</div>
-            </div>
-            <div class="stat-card">
-              <h4>Total Orders</h4>
-              <div class="val" id="statOrders">0</div>
-            </div>
-            <div class="stat-card">
-              <h4>Abandoned Carts</h4>
-              <div class="val" id="statAbandoned" style="color: var(--danger);">0</div>
-            </div>
+            <div class="stat-card"><h4>Total Visits</h4><div class="val" id="statVisits">0</div></div>
+            <div class="stat-card"><h4>Unique Visitors</h4><div class="val" id="statUnique">0</div></div>
+            <div class="stat-card"><h4>Total Orders</h4><div class="val" id="statOrders">0</div></div>
+            <div class="stat-card"><h4>Abandoned Carts</h4><div class="val" id="statAbandoned" style="color: var(--danger);">0</div></div>
           </div>
           <div style="background: var(--bg-soft); padding: 15px; border-radius: 10px; margin-top: 20px; border: 1px solid var(--border);">
-            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;"><i class="fas fa-info-circle" style="color: var(--gold);"></i> <b>Abandoned Carts</b> are users who added items to their cart but did not complete an order. You can retarget them via WhatsApp if you have their contact info from previous interactions.</p>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6;"><i class="fas fa-info-circle" style="color: var(--gold);"></i> <b>Abandoned Carts</b> are users who added items to their cart but did not complete an order.</p>
           </div>
         </div>
-
-        <!-- PRODUCTS TAB -->
         <div class="admin-pane" id="pane-products" style="display:none">
           <h3 style="margin-bottom:16px;color:var(--gold);font-size:20px;">Add / Edit Product</h3>
           <input type="hidden" id="pEditId" />
@@ -476,7 +419,6 @@
           <div id="adminProductsList"></div>
         </div>
 
-        <!-- CATEGORIES TAB -->
         <div class="admin-pane" id="pane-categories" style="display:none">
           <h3 style="margin-bottom:16px;color:var(--gold);font-size:20px;">Add Category</h3>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -487,7 +429,6 @@
           <div id="adminCatList"></div>
         </div>
 
-        <!-- ORDERS TAB -->
         <div class="admin-pane" id="pane-orders" style="display:none">
           <h3 style="margin-bottom:16px;color:var(--gold);font-size:20px;">Customer Orders</h3>
           <div id="adminOrdersList"></div>
@@ -496,7 +437,8 @@
     </div>
   </div>
 </div>
-  <script type="module">
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import {
   getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc,
@@ -627,7 +569,6 @@ async function loadProducts() {
     products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     products.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     
-    // Hide skeleton and show grid
     document.getElementById("skeletonGrid").style.display = "none";
     document.getElementById("productsGrid").style.display = "grid";
     
@@ -782,7 +723,6 @@ window.openProductDetail = (id) => {
           </div>
         </div>
       ` : ""}
-      
       <div class="pd-group">
         <label>Quantity</label>
         <div class="qty-row">
@@ -966,7 +906,8 @@ function renderVideoSection() {
     return `<div class="video-card"><iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe></div>`;
   }).join("");
 }
-  // --- ADMIN ---
+
+// --- ADMIN ---
 window.openAdmin = () => {
   document.getElementById("adminLoginView").style.display = "block";
   document.getElementById("adminMainView").style.display = "none";
@@ -1088,8 +1029,7 @@ window.deleteProduct = async (id) => {
   try { await deleteDoc(doc(db, "products", id)); toast("Deleted"); await loadProducts(); }
   catch (e) { toast("❌ Delete failed"); }
 };
-
-window.addCategory = async () => {
+ window.addCategory = async () => {
   const input = document.getElementById("newCatInput");
   const name = input.value.trim();
   if (!name) return;
@@ -1115,8 +1055,7 @@ function renderAdminOrders() {
     const date = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : "—";
     const itemsList = (o.items||[]).map(i => `• ${i.name} (${i.size||'-'}/${i.color||'-'}) x${i.qty} — ${CURRENCY}${i.price*i.qty}`).join("<br>");
     
-    // Status colors
-    let statusColor = "#f39c12"; // pending
+    let statusColor = "#f39c12";
     if(o.status === "confirmed") statusColor = "#3498db";
     if(o.status === "delivered") statusColor = "#2ecc71";
     if(o.status === "cancelled") statusColor = "#e74c3c";
@@ -1186,35 +1125,8 @@ updateStickyBar();
 trackVisit(); 
 await loadCategories();
 await loadProducts();
-<\/script>
-
-</body>
-</html>
-</script>
-<script>
-document.getElementById('dl-btn').addEventListener('click', function() {
-  try {
-    const raw = document.getElementById('haven-code').textContent;
-    const code = raw.replace(/<\\\/script>/g, '</script>').trim();
-    const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'index.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    document.getElementById('status').textContent = '✅ Downloaded! Check your Downloads folder for index.html';
-  } catch (err) {
-    document.getElementById('status').style.color = '#e74c3c';
-    document.getElementById('status').textContent = '❌ Error: ' + err.message;
-  }
-});
 </script>
 
 </body>
 </html>
 ```
-
----
