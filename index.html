@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>H Ʌ V Ξ N — Luxury Maison (v3.1)</title>
+  <title>H Ʌ V Ξ N — Luxury Maison (v4.1)</title>
   <meta id="meta-theme-color" name="theme-color" content="#140C07" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -143,19 +143,29 @@
       from { opacity: 0; transform: scale(0.985); }
       to { opacity: 1; transform: scale(1); }
     }
+    /* Theme-Linked Luxury Components & Buttons */
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 67, 0.45); }
-      50% { box-shadow: 0 0 0 9px rgba(201, 162, 67, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgb(var(--c-gold) / 0.45); }
+      50% { box-shadow: 0 0 0 9px rgb(var(--c-gold) / 0); }
     }
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
+    @keyframes havenMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
     .animate-card { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .animate-banner { animation: bannerFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .animate-pulse-gold { animation: pulseGold 2.4s infinite; }
     .skeleton {
-      background: linear-gradient(90deg, #ece8df 25%, #f5f2ec 50%, #ece8df 75%);
+      background: linear-gradient(
+        90deg,
+        rgb(var(--c-ivory-dark)) 25%,
+        rgb(var(--c-ivory)) 50%,
+        rgb(var(--c-ivory-dark)) 75%
+      );
       background-size: 200% 100%;
       animation: shimmer 1.3s infinite linear;
     }
@@ -165,8 +175,64 @@
       cursor: zoom-out;
     }
 
-    .star-filled { color: #D4AF37; fill: #D4AF37; }
-    .star-empty { color: #CBD5E1; fill: none; }
+    .star-filled { color: rgb(var(--c-gold)); fill: rgb(var(--c-gold)); }
+    .star-empty { color: rgb(var(--c-espresso) / 0.22); fill: none; }
+
+    /* Unified Professional Button System */
+    .haven-btn-primary {
+      background-color: rgb(var(--c-espresso));
+      color: rgb(var(--c-on-primary, 243 217 142));
+      border: 1px solid rgb(var(--c-gold) / 0.35);
+      transition: transform 0.16s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .haven-btn-primary:hover { filter: brightness(1.1); }
+    .haven-btn-primary:active { transform: scale(0.98); }
+
+    .haven-btn-accent {
+      background-color: rgb(var(--c-gold));
+      color: rgb(var(--c-on-accent, 20 12 7));
+      transition: transform 0.16s ease, filter 0.18s ease;
+    }
+    .haven-btn-accent:hover { filter: brightness(1.06); }
+    .haven-btn-accent:active { transform: scale(0.98); }
+
+    .haven-btn-ghost {
+      background-color: rgb(var(--c-surface));
+      color: rgb(var(--c-espresso));
+      border: 1px solid rgb(var(--c-espresso) / 0.14);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+    .haven-btn-ghost:hover {
+      border-color: rgb(var(--c-gold) / 0.7);
+      background-color: rgb(var(--c-ivory));
+    }
+    .haven-btn-ghost:active { transform: scale(0.97); }
+
+    /* Dynamic Card Surface Override (Syncs Custom Theme Surface Color Everywhere) */
+    .bg-white:not(#print-invoice):not(.keep-white) {
+      background-color: rgb(var(--c-surface)) !important;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid rgb(var(--c-gold) / 0.75);
+      outline-offset: 1px;
+    }
+
+    /* Sticky Header Event Strip Above Logo & Search Bar */
+    #top-sticky-header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    #search-bar {
+      top: var(--sticky-header-h, 61px) !important;
+    }
+    .ev-marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      will-change: transform;
+      animation: havenMarquee 18s linear infinite;
+    }
+    #event-header-strip:hover .ev-marquee-track { animation-play-state: paused; }
 
     /* Print Invoice Rules */
     @media print {
@@ -185,6 +251,73 @@
       }
       #print-invoice img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+
+    /* v4.1 Banner Scrim (Crisp Text Over Unblurred Full Image) */
+    .banner-scrim {
+      background: linear-gradient(to top, rgba(10, 8, 6, 0.86) 0%, rgba(10, 8, 6, 0.48) 55%, rgba(10, 8, 6, 0.08) 100%);
+    }
+
+    /* v4.1 One-Shot Celebration Animations (Play Once Per Load, Fade Out Cleanly) */
+    @keyframes balloonRiseOnce {
+      0% { transform: translate3d(0, 108vh, 0) rotate(-4deg) scale(0.95); opacity: 0; }
+      10% { opacity: 0.94; }
+      52% { transform: translate3d(var(--sway, 22px), 38vh, 0) rotate(5deg) scale(1); opacity: 0.92; }
+      90% { opacity: 0.82; }
+      100% { transform: translate3d(calc(var(--sway, 22px) * -0.6), -26vh, 0) rotate(-4deg) scale(0.98); opacity: 0; }
+    }
+    @keyframes confettiFallOnce {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg); opacity: 0; }
+      10% { opacity: 0.96; }
+      85% { opacity: 0.88; }
+      100% { transform: translate3d(var(--drift, 35px), 106vh, 0) rotate(680deg) rotateY(480deg); opacity: 0; }
+    }
+    @keyframes sparkleOnce {
+      0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+      35% { transform: scale(1.15) rotate(60deg); opacity: 1; }
+      75% { transform: scale(0.9) rotate(130deg); opacity: 0.75; }
+      100% { transform: scale(0.1) rotate(180deg); opacity: 0; }
+    }
+    .haven-balloon {
+      position: absolute;
+      bottom: -140px;
+      border-radius: 50% 50% 47% 47% / 44% 44% 56% 56%;
+      box-shadow: inset -6px -10px 18px rgba(0,0,0,0.22), inset 5px 7px 14px rgba(255,255,255,0.42), 0 8px 20px rgba(0,0,0,0.18);
+      animation: balloonRiseOnce var(--dur, 6.2s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) 1 forwards;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .haven-balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid var(--bcol, rgb(var(--c-gold)));
+    }
+    .haven-balloon::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%; width: 1px; height: 42px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgb(var(--c-gold) / 0.15));
+      transform: translateX(-50%);
+    }
+    .haven-confetti {
+      position: absolute;
+      top: -20px; border-radius: 2px;
+      animation: confettiFallOnce var(--dur, 4.8s) ease-in var(--delay, 0s) 1 forwards;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .haven-sparkle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFFFF 0%, rgb(var(--c-gold-light)) 45%, rgb(var(--c-gold) / 0) 75%);
+      animation: sparkleOnce var(--dur, 2.8s) ease-in-out var(--delay, 0s) 1 forwards;
+      pointer-events: none;
+    }
+    #event-fx-layer { transition: opacity 0.85s ease; }
+    .countdown-box { font-variant-numeric: tabular-nums; }
 
     /* Safe-area padding for notched phones */
     .pb-safe-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
@@ -208,7 +341,8 @@
             ivory: {
               DEFAULT: 'rgb(var(--c-ivory) / <alpha-value>)',
               dark: 'rgb(var(--c-ivory-dark) / <alpha-value>)'
-            }
+            },
+            surface: 'rgb(var(--c-surface) / <alpha-value>)'
           },
           fontFamily: {
             sans: ['"Hind Siliguri"', 'sans-serif'],
@@ -226,13 +360,13 @@
     <div id="toast-msg" class="bg-espresso text-gold-light border border-gold/40 px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl whitespace-nowrap max-w-[92vw] truncate"></div>
   </div>
 
-  <!-- Top Free Delivery Announcement Bar -->
-  <div id="top-bar-text" class="bg-espresso text-gold-light text-[11px] py-1.5 px-3 text-center font-medium tracking-wide border-b border-gold/20">
-    ✨ ২,৫০০+ টাকার অর্ডারে সারা দেশে ফ্রি হোম ডেলিভারি! ✨
-  </div>
+  <!-- Sticky Top Shell: Event Text Line (Above Brand Logo & Search) + Main Header -->
+  <div id="top-sticky-header-shell">
+    <!-- Event Announcement Line (ONLY visible when Event is ON) -->
+    <div id="event-header-strip" class="hidden bg-espresso text-gold-light border-b border-gold/45 px-2.5 py-1.5 text-[11px] font-semibold"></div>
 
-  <!-- Sticky Luxury App Header -->
-  <header class="sticky top-0 z-40 glass-header border-b border-espresso/10 px-3.5 py-2.5 flex items-center justify-between shadow-sm">
+    <!-- Luxury App Header (Brand Logo + Search & Icons) -->
+    <header class="glass-header border-b border-espresso/10 px-3.5 py-2.5 flex items-center justify-between shadow-sm">
     <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 text-left active:scale-95 transition">
       <svg class="haven-crest-svg drop-shadow" width="44" height="44" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="H Ʌ V Ξ N Crest">
         <circle cx="120" cy="120" r="112" fill="#140C07" stroke="#C9A243" stroke-width="8"/>
@@ -300,6 +434,12 @@
       </button>
     </div>
   </header>
+  </div>
+
+  <!-- Top Free Delivery Announcement Bar (Scrolls cleanly below header) -->
+  <div id="top-bar-text" class="bg-espresso/95 text-gold-light text-[11px] py-1.5 px-3 text-center font-medium tracking-wide border-b border-gold/20">
+    ✨ ২,৫০০+ টাকার অর্ডারে সারা দেশে ফ্রি হোম ডেলিভারি! ✨
+  </div>
 
   <!-- THREE-DOT SIDE DRAWER -->
   <div id="three-dot-drawer" class="hidden fixed inset-0 z-50 bg-black/65" onclick="if(event.target===this) toggleThreeDotMenu()">
@@ -341,6 +481,10 @@
               </button>
               <button type="button" onclick="setStoreTheme('pearl')" data-theme-btn="pearl" class="theme-opt-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition">
                 <span class="flex items-center gap-2"><span class="w-4 h-4 rounded-full border border-black/20" style="background:linear-gradient(135deg,#121214 50%,#B8860B 50%)"></span>Pure Pearl &amp; Onyx</span>
+                <span class="theme-check text-[10px] hidden">✓</span>
+              </button>
+              <button type="button" onclick="setStoreTheme('custom')" data-theme-btn="custom" id="drawer-custom-theme-btn" class="theme-opt-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition">
+                <span class="flex items-center gap-2"><span id="custom-theme-dot" class="w-4 h-4 rounded-full border border-black/20" style="background:linear-gradient(135deg,#2B0A14 50%,#D4AF37 50%)"></span><span id="custom-theme-drawer-label">Royal Custom</span></span>
                 <span class="theme-check text-[10px] hidden">✓</span>
               </button>
             </div>
@@ -400,15 +544,18 @@
     <!-- 1. HOME STOREFRONT VIEW -->
     <div id="view-home" class="space-y-5">
 
-      <!-- Split-Layout Dynamic Highlight Slider (Crisp Text + Unblurred Full Product Showcase) -->
-      <div class="px-4 pt-4">
-        <div id="banner-container" class="relative rounded-2xl overflow-hidden bg-espresso text-ivory shadow-xl min-h-[195px] sm:min-h-[225px] border border-gold/35 transition-all select-none"></div>
-        <div class="flex items-center justify-between mt-2.5 px-1">
+      <!-- Flexible Dynamic Highlight Slider (v4.0: Image-Only, Overlay, Split, Text + Smart Height) -->
+      <div class="px-4 pt-3">
+        <div id="banner-container" class="relative rounded-2xl overflow-hidden bg-espresso text-ivory shadow-lg border border-gold/35 transition-all select-none"></div>
+        <div id="banner-controls-row" class="flex items-center justify-between mt-2 px-1">
           <button type="button" onclick="stepSlide(-1)" class="text-[11px] font-bold text-espresso/60 hover:text-espresso px-2 py-0.5 rounded-full bg-white border border-espresso/10">‹ আগে</button>
           <div id="banner-dots" class="flex justify-center gap-2"></div>
           <button type="button" onclick="stepSlide(1)" class="text-[11px] font-bold text-espresso/60 hover:text-espresso px-2 py-0.5 rounded-full bg-white border border-espresso/10">পরে ›</button>
         </div>
       </div>
+
+      <!-- 2027 Special Event & Countdown Card (Admin Controlled) -->
+      <div id="event-2027-banner" class="hidden px-4"></div>
 
       <!-- Authentic Store Trust Strip (Synced to Real Settings) -->
       <div class="px-4">
@@ -590,11 +737,11 @@
       <div id="track-result"></div>
     </div>
 
-    <!-- 6. SUPER ADMIN DASHBOARD (VAULT v3.1) -->
+    <!-- 6. SUPER ADMIN DASHBOARD (VAULT v4.0) -->
     <div id="view-admin" class="hidden px-4 py-5 space-y-5">
       <div class="bg-espresso text-ivory p-4 rounded-2xl flex items-center justify-between border border-gold/30 shadow-lg">
         <div>
-          <span class="text-[10px] text-gold tracking-widest uppercase block">Super Admin Vault • v3.1</span>
+          <span class="text-[10px] text-gold tracking-widest uppercase block">Super Admin Vault • v4.0</span>
           <h1 class="font-bold text-lg">H Ʌ V Ξ N কন্ট্রোল প্যানেল</h1>
         </div>
         <button type="button" onclick="switchView('home')" class="bg-ivory/10 px-3 py-1.5 rounded-lg text-xs text-gold-light font-semibold hover:bg-gold hover:text-espresso transition">স্টোরে ফিরুন</button>
@@ -655,6 +802,7 @@
         <button type="button" onclick="switchAdminTab('reviews', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">রেটিং ও রিভিউ (<span id="tab-rev-count">0</span>)</button>
         <button type="button" onclick="switchAdminTab('categories', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">ক্যাটাগরি এডিট</button>
         <button type="button" onclick="switchAdminTab('banners', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">হাইলাইট ও YouTube</button>
+        <button type="button" onclick="switchAdminTab('appearance', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">থিম ও ২০২৭ ইভেন্ট</button>
         <button type="button" onclick="switchAdminTab('storeops', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">কুপন ও ডেলিভারি</button>
         <button type="button" onclick="switchAdminTab('settings', this)" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap">পাসওয়ার্ড ও ব্যাকআপ</button>
       </div>
@@ -901,7 +1049,7 @@
         <div id="admin-category-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- Admin Tab 5: Dynamic Highlight Slider (With Live Preview) & YouTube -->
+      <!-- Admin Tab 5: Flexible Highlight Slider v4.0 (Image-Only, Full Overlay, Split, Compact Height) & YouTube -->
       <div id="admin-tab-banners" class="hidden space-y-4">
         <form onsubmit="saveBanner(event)" class="bg-white p-4 rounded-2xl border space-y-3">
           <div class="flex items-center justify-between">
@@ -912,21 +1060,42 @@
 
           <!-- Live Banner Preview -->
           <div class="space-y-1">
-            <span class="text-[10px] font-bold text-gold-dark uppercase">লাইভ প্রিভিউ (পণ্য ও লেখা দুটোই পরিষ্কার দেখাবে):</span>
-            <div id="admin-banner-live-preview" class="rounded-2xl overflow-hidden bg-espresso text-ivory min-h-[150px] border border-gold/40"></div>
+            <span class="text-[10px] font-bold text-gold-dark uppercase">লাইভ প্রিভিউ (লেখা ছাড়া শুধু ছবি অথবা লেখা+ছবি — যা দেবেন ঠিক তাই দেখাবে):</span>
+            <div id="admin-banner-live-preview" class="rounded-2xl overflow-hidden bg-espresso text-ivory border border-gold/40"></div>
           </div>
 
-          <input type="text" id="b-badge" required oninput="updateBannerLivePreview()" placeholder="অফার ব্যাজ (যেমন: NEW ARRIVAL)" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
-          <input type="text" id="b-title" required oninput="updateBannerLivePreview()" placeholder="শিরোনাম (যেমন: লাক্সারি কালেকশন ২০২৬)" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
-          <input type="text" id="b-sub" required oninput="updateBannerLivePreview()" placeholder="ছোট বিবরণ" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="b-cta" oninput="updateBannerLivePreview()" placeholder="বাটন লেখা (যেমন: Shop Now)" class="p-2.5 rounded-xl bg-ivory border text-xs">
-            <select id="b-link-product" class="p-2.5 rounded-xl bg-ivory border text-xs">
-              <option value="">প্রোডাক্ট লিংক (ঐচ্ছিক)</option>
-            </select>
+          <!-- Banner Layout, Height & Fit Controls -->
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] font-bold block mb-1 text-espresso/75">ডিজাইন মোড</label>
+              <select id="b-layout" onchange="updateBannerLivePreview()" class="w-full p-2 rounded-xl bg-ivory border text-[11px] font-semibold">
+                <option value="auto">স্মার্ট অটো</option>
+                <option value="full">শুধু পুরো ছবি</option>
+                <option value="overlay">ছবির ওপর লেখা</option>
+                <option value="split">২-ভাগ (Split)</option>
+                <option value="text">শুধু লেখা</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold block mb-1 text-espresso/75">ব্যানারের উচ্চতা</label>
+              <select id="b-height" onchange="updateBannerLivePreview()" class="w-full p-2 rounded-xl bg-ivory border text-[11px] font-semibold">
+                <option value="compact">ছোট (স্মার্ট)</option>
+                <option value="medium">মাঝারি</option>
+                <option value="tall">বড়</option>
+                <option value="auto">ছবির নিজস্ব মাপ</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold block mb-1 text-espresso/75">ছবির ফিট</label>
+              <select id="b-img-fit" onchange="updateBannerLivePreview()" class="w-full p-2 rounded-xl bg-ivory border text-[11px] font-semibold">
+                <option value="contain">পুরো ছবি (No Crop)</option>
+                <option value="cover">ব্যানার ভরে (Cover)</option>
+              </select>
+            </div>
           </div>
+
           <div class="border border-dashed border-gold p-2.5 rounded-xl bg-ivory/50 space-y-2">
-            <label class="text-[11px] font-bold block">ব্যানার ছবি (ডান পাশে আলাদা ঝকঝকে ফ্রেমে দেখাবে — কোনো ব্লার হবে না):</label>
+            <label class="text-[11px] font-bold block">ব্যানার ছবি (লেখা না দিয়ে শুধু ছবিও সেভ করা যাবে — কোনো ব্লার হবে না):</label>
             <div class="relative w-full py-2 px-3 rounded-lg bg-gold/20 border border-gold text-espresso font-bold text-xs text-center overflow-hidden">
               <span>গ্যালারি থেকে ব্যানার ছবি সিলেক্ট করুন</span>
               <input type="file" accept="image/*" onchange="handleSingleBannerImage(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
@@ -934,6 +1103,18 @@
             <input type="url" id="b-image-url" oninput="updateBannerLivePreview()" placeholder="অথবা ছবির https:// লিংক দিন" class="w-full p-2 rounded-lg bg-white border text-xs">
             <input type="hidden" id="b-image-data">
             <button type="button" onclick="clearBannerImage()" class="text-[10px] text-red-600 underline font-semibold">ছবি বাদ দিন</button>
+          </div>
+
+          <p class="text-[10px] text-espresso/60 bg-ivory px-2.5 py-1.5 rounded-lg border border-espresso/10">নিচের লেখাগুলোর সব ঘর <strong>ঐচ্ছিক</strong>। শুধু ছবির ব্যানার চাইলে সব ফাঁকা রেখে সেভ করুন।</p>
+
+          <input type="text" id="b-badge" oninput="updateBannerLivePreview()" placeholder="অফার ব্যাজ (ঐচ্ছিক — যেমন: NEW ARRIVAL)" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
+          <input type="text" id="b-title" oninput="updateBannerLivePreview()" placeholder="শিরোনাম (ঐচ্ছিক — যেমন: লাক্সারি কালেকশন ২০২৭)" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
+          <input type="text" id="b-sub" oninput="updateBannerLivePreview()" placeholder="ছোট বিবরণ (ঐচ্ছিক)" class="w-full p-2.5 rounded-xl bg-ivory border text-sm">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="b-cta" oninput="updateBannerLivePreview()" placeholder="বাটন লেখা (ঐচ্ছিক)" class="p-2.5 rounded-xl bg-ivory border text-xs">
+            <select id="b-link-product" class="p-2.5 rounded-xl bg-ivory border text-xs">
+              <option value="">প্রোডাক্ট লিংক (ঐচ্ছিক)</option>
+            </select>
           </div>
           <button type="submit" id="save-banner-btn" class="w-full bg-espresso text-gold font-bold py-2.5 rounded-xl text-sm">স্লাইড সেভ করুন</button>
         </form>
@@ -946,6 +1127,231 @@
           <select id="yt-pin-product" class="w-full p-2.5 rounded-xl bg-ivory border text-xs"></select>
           <button type="button" onclick="addYoutubeVideo()" class="w-full bg-gold text-espresso font-bold py-2.5 rounded-xl text-sm">ভিডিও যোগ করুন</button>
           <div id="admin-videos-list" class="space-y-2 pt-2"></div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Custom Theme Studio & 2027 Celebration Event System (v4.0) -->
+      <div id="admin-tab-appearance" class="hidden space-y-4">
+        <!-- Custom Theme Builder -->
+        <div class="bg-white p-4 rounded-2xl border border-gold/40 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-espresso/10 pb-2">
+            <div>
+              <h3 class="font-bold text-sm text-espresso">কাস্টম থিম ও ব্র্যান্ড কালার স্টুডিও</h3>
+              <p class="text-[10px] text-espresso/60">পছন্দের রঙ বেছে নিন অথবা প্রিসেট থেকে ১ ক্লিকে থিম তৈরি করুন।</p>
+            </div>
+            <button type="button" onclick="resetCustomTheme()" class="text-[10px] bg-ivory border px-2.5 py-1 rounded-lg font-bold text-espresso/70">ডিফল্ট</button>
+          </div>
+
+          <!-- Store Default Theme & Visitor Lock -->
+          <div class="grid grid-cols-1 gap-2.5 bg-ivory/70 p-3 rounded-xl border border-espresso/10">
+            <div>
+              <label class="text-[11px] font-bold block mb-1">স্টোরের ডিফল্ট থিম (নতুন ভিজিটর যা দেখবে):</label>
+              <select id="cfg-default-theme" class="w-full p-2.5 rounded-xl bg-white border text-xs font-bold">
+                <option value="espresso">Royal Espresso &amp; Gold</option>
+                <option value="obsidian">Midnight Obsidian</option>
+                <option value="emerald">Emerald Palace</option>
+                <option value="navy">Imperial Navy &amp; Rose</option>
+                <option value="pearl">Pure Pearl &amp; Onyx</option>
+                <option value="custom">Custom Theme (নিচের কাস্টম রঙ)</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 text-[11px] font-semibold text-espresso cursor-pointer">
+              <input type="checkbox" id="cfg-lock-theme" class="w-4 h-4 accent-gold">
+              <span>সকল ভিজিটরের জন্য ডিফল্ট থিম চালু রাখুন (Sync Theme)</span>
+            </label>
+          </div>
+
+          <!-- Mini Live Custom Theme Preview -->
+          <div id="admin-theme-live-preview" class="rounded-2xl overflow-hidden border border-espresso/15 shadow-sm"></div>
+
+          <div>
+            <label class="text-[10px] font-bold text-espresso/70 block mb-1.5 uppercase">১-ক্লিক লাক্সারি প্রিসেট (Presets):</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+              <button type="button" onclick="applyCustomThemePreset('Royal Maroon','#2B0A14','#D4AF37','#FAF5F6','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#2B0A14 50%,#D4AF37 50%)"></span>Royal Maroon
+              </button>
+              <button type="button" onclick="applyCustomThemePreset('Gala 2027','#0B1020','#F0C85A','#F7F8FC','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#0B1020 50%,#F0C85A 50%)"></span>Gala 2027
+              </button>
+              <button type="button" onclick="applyCustomThemePreset('Rose Noir','#1F1218','#E0A39A','#FAF6F6','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#1F1218 50%,#E0A39A 50%)"></span>Rose Noir
+              </button>
+              <button type="button" onclick="applyCustomThemePreset('Sapphire Luxe','#0C1F38','#C9A243','#F4F7FB','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#0C1F38 50%,#C9A243 50%)"></span>Sapphire Luxe
+              </button>
+              <button type="button" onclick="applyCustomThemePreset('Forest Gold','#10231B','#DFC07A','#F4F8F5','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#10231B 50%,#DFC07A 50%)"></span>Forest Gold
+              </button>
+              <button type="button" onclick="applyCustomThemePreset('Sandstone','#2C2119','#C69C6D','#FBF7F2','#FFFFFF')" class="flex items-center gap-1.5 p-2 rounded-xl border bg-ivory hover:border-gold text-[10px] font-bold">
+                <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:linear-gradient(135deg,#2C2119 50%,#C69C6D 50%)"></span>Sandstone
+              </button>
+            </div>
+          </div>
+
+          <input type="text" id="ct-name" oninput="updateThemeLivePreview()" placeholder="কাস্টম থিমের নাম (যেমন: Royal Custom)" class="w-full p-2.5 rounded-xl bg-ivory border text-xs font-semibold">
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-ivory p-2 rounded-xl border space-y-1">
+              <label class="text-[10px] font-bold block">প্রাইমারি / হেডার রঙ</label>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="ct-primary" oninput="syncColorHex('ct-primary','ct-primary-hex'); updateThemeLivePreview();" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent p-0">
+                <input type="text" id="ct-primary-hex" oninput="syncHexColor('ct-primary-hex','ct-primary'); updateThemeLivePreview();" maxlength="7" class="w-full p-1.5 rounded-lg bg-white border text-[11px] font-mono uppercase">
+              </div>
+            </div>
+            <div class="bg-ivory p-2 rounded-xl border space-y-1">
+              <label class="text-[10px] font-bold block">গোল্ড / অ্যাক্সেন্ট রঙ</label>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="ct-accent" oninput="syncColorHex('ct-accent','ct-accent-hex'); updateThemeLivePreview();" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent p-0">
+                <input type="text" id="ct-accent-hex" oninput="syncHexColor('ct-accent-hex','ct-accent'); updateThemeLivePreview();" maxlength="7" class="w-full p-1.5 rounded-lg bg-white border text-[11px] font-mono uppercase">
+              </div>
+            </div>
+            <div class="bg-ivory p-2 rounded-xl border space-y-1">
+              <label class="text-[10px] font-bold block">পেজ ব্যাকগ্রাউন্ড</label>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="ct-bg" oninput="syncColorHex('ct-bg','ct-bg-hex'); updateThemeLivePreview();" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent p-0">
+                <input type="text" id="ct-bg-hex" oninput="syncHexColor('ct-bg-hex','ct-bg'); updateThemeLivePreview();" maxlength="7" class="w-full p-1.5 rounded-lg bg-white border text-[11px] font-mono uppercase">
+              </div>
+            </div>
+            <div class="bg-ivory p-2 rounded-xl border space-y-1">
+              <label class="text-[10px] font-bold block">কার্ড / সারফেস রঙ</label>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="ct-surface" oninput="syncColorHex('ct-surface','ct-surface-hex'); updateThemeLivePreview();" class="w-9 h-8 rounded cursor-pointer border-0 bg-transparent p-0">
+                <input type="text" id="ct-surface-hex" oninput="syncHexColor('ct-surface-hex','ct-surface'); updateThemeLivePreview();" maxlength="7" class="w-full p-1.5 rounded-lg bg-white border text-[11px] font-mono uppercase">
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="saveAppearanceTheme()" class="w-full bg-espresso text-gold font-bold py-2.5 rounded-xl text-sm">থিম সেভ ও স্টোরে চালু করুন</button>
+        </div>
+
+        <!-- Upgraded Special Event & Celebration Manager (v4.1) -->
+        <div class="bg-surface p-4 rounded-2xl border border-gold/40 space-y-3.5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 border-b border-espresso/10 pb-2.5">
+            <div>
+              <h3 class="font-bold text-sm text-espresso">স্পেশাল ইভেন্ট ও সেলিব্রেশন কন্ট্রোল</h3>
+              <p class="text-[10px] text-espresso/60">হেডার লাইন, একবার-চলা অ্যানিমেশন এবং ঐচ্ছিক ছবি/অফার বক্স।</p>
+            </div>
+            <span id="ev-live-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0">⚪ বন্ধ</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 bg-ivory p-3 rounded-xl border border-espresso/10">
+            <label class="flex items-center gap-2 text-xs font-bold text-espresso cursor-pointer">
+              <input type="checkbox" id="ev-enabled" class="w-4 h-4 accent-gold">
+              <span>ইভেন্ট চালু করুন</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-bold text-espresso cursor-pointer">
+              <input type="checkbox" id="ev-show-countdown" class="w-4 h-4 accent-gold">
+              <span>হেডারে কাউন্টডাউন</span>
+            </label>
+          </div>
+
+          <button type="button" onclick="disableEventCompletely()" class="w-full py-2 rounded-xl bg-red-600/10 hover:bg-red-600 hover:text-white text-red-700 border border-red-300 text-xs font-bold transition">
+            ইভেন্ট ও বক্স সম্পূর্ণ বন্ধ করুন (১ ক্লিক)
+          </button>
+
+          <div class="space-y-2 pt-1 border-t border-espresso/10">
+            <p class="text-[11px] font-bold text-gold-dark uppercase tracking-wide">১) হেডার ইভেন্ট লাইন (লোগো ও সার্চ বারের উপরে)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="ev-badge" placeholder="ব্যাজ (যেমন: EID / 2027)" class="p-2.5 rounded-xl bg-ivory border border-espresso/15 text-xs">
+              <input type="datetime-local" id="ev-target-dt" class="p-2 rounded-xl bg-ivory border border-espresso/15 text-xs">
+            </div>
+            <input type="text" id="ev-title" placeholder="হেডার ইভেন্ট লেখা (যেমন: হ্যাপি নিউ ইয়ার ২০২৭!)" class="w-full p-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm">
+            <input type="text" id="ev-sub" placeholder="অতিরিক্ত ছোট লাইন (ঐচ্ছিক)" class="w-full p-2.5 rounded-xl bg-ivory border border-espresso/15 text-xs">
+            <input type="text" id="ev-greeting" placeholder="সময় ০ হলে যে শুভেচ্ছা দেখাবে" class="w-full p-2.5 rounded-xl bg-ivory border border-espresso/15 text-xs">
+          </div>
+
+          <div class="space-y-2 bg-ivory p-3 rounded-xl border border-espresso/10">
+            <p class="text-[11px] font-bold text-espresso">২) একবার-চলা সেলিব্রেশন অ্যানিমেশন (রিফ্রেশে আবার চলবে)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold bg-surface px-2.5 py-2 rounded-xl border cursor-pointer">
+                <input type="checkbox" id="ev-balloons" class="w-3.5 h-3.5 accent-gold"><span>বেলুন</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold bg-surface px-2.5 py-2 rounded-xl border cursor-pointer">
+                <input type="checkbox" id="ev-confetti" class="w-3.5 h-3.5 accent-gold"><span>কনফেত্তি</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold bg-surface px-2.5 py-2 rounded-xl border cursor-pointer">
+                <input type="checkbox" id="ev-fireworks" class="w-3.5 h-3.5 accent-gold"><span>আতশবাজি</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold bg-surface px-2.5 py-2 rounded-xl border cursor-pointer">
+                <input type="checkbox" id="ev-sparkles" class="w-3.5 h-3.5 accent-gold"><span>সোনালি স্পার্কেল</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div>
+                <label class="text-[10px] font-bold block mb-1">মাত্রা</label>
+                <select id="ev-intensity" class="w-full p-2 rounded-xl bg-surface border text-[11px] font-semibold">
+                  <option value="light">হালকা</option>
+                  <option value="medium">মাঝারি</option>
+                  <option value="festive">জমকালো</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold block mb-1">স্থায়িত্ব</label>
+                <select id="ev-fx-duration" class="w-full p-2 rounded-xl bg-surface border text-[11px] font-semibold">
+                  <option value="5">৫ সেকেন্ড</option>
+                  <option value="8" selected>৮ সেকেন্ড</option>
+                  <option value="12">১২ সেকেন্ড</option>
+                  <option value="16">১৬ সেকেন্ড</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold block mb-1">কখন চলবে?</label>
+                <select id="ev-trigger-mode" class="w-full p-2 rounded-xl bg-surface border text-[11px] font-semibold">
+                  <option value="always">চালু থাকলেই</option>
+                  <option value="onArrive">সময় ০ হলে</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 border border-dashed border-gold p-3 rounded-2xl bg-ivory/70">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold text-espresso">৩) ঐচ্ছিক ইভেন্ট বক্স (ছবি / লেখা / অফার)</p>
+              <button type="button" onclick="clearEventBoxContent()" class="text-[10px] text-red-600 underline font-bold">বক্স খালি করুন</button>
+            </div>
+            <p class="text-[10px] text-espresso/65 bg-surface px-2.5 py-1.5 rounded-lg border border-espresso/10">
+              নিচের কোনো ছবি, লেখা বা অফার যোগ করলেই কেবল পেজে বক্সটি আসবে এবং কাস্টমার ✕ ক্রস আইনে ট্যাপ করে সরাতে পারবেন। সব ফাঁকা রাখলে পেজে কোনো বক্স আসবে না।
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold block mb-1">বক্সের ধরন</label>
+                <select id="ev-box-mode" class="w-full p-2 rounded-xl bg-surface border text-xs font-semibold">
+                  <option value="inline">পেজের ভেতরে কার্ড</option>
+                  <option value="popup">পপআপ মোডাল</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 text-[11px] font-bold bg-surface px-2.5 py-2 rounded-xl border mt-4 cursor-pointer">
+                <input type="checkbox" id="ev-box-enabled" class="w-4 h-4 accent-gold" checked>
+                <span>বক্স অনুমোদন</span>
+              </label>
+            </div>
+
+            <div class="space-y-2">
+              <div class="relative w-full py-2 px-3 rounded-xl bg-gold/20 border border-gold text-espresso font-bold text-xs text-center overflow-hidden">
+                <span>+ ইভেন্টের ছবি যোগ করুন (একাধিক ছবি দেওয়া যাবে)</span>
+                <input type="file" accept="image/*" multiple onchange="handleEventBoxImagesUpload(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+              </div>
+              <div class="flex gap-1.5">
+                <input type="url" id="ev-box-img-url" placeholder="অথবা ছবির https:// লিংক দিন" class="flex-1 p-2 rounded-lg bg-surface border text-xs">
+                <button type="button" onclick="addEventBoxImageUrl()" class="haven-btn-primary px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">+ লিংক</button>
+              </div>
+              <div id="ev-box-images-preview" class="grid grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="ev-offer-badge" placeholder="অফার ব্যাজ (যেমন: ৩০% ছাড়)" class="p-2 rounded-xl bg-surface border text-xs font-bold">
+              <input type="text" id="ev-promo-code" placeholder="প্রোমো কোড (যেমন: EID27)" class="p-2 rounded-xl bg-surface border text-xs uppercase font-bold">
+            </div>
+            <input type="text" id="ev-box-title" placeholder="বক্সের শিরোনাম (ঐচ্ছিক)" class="w-full p-2.5 rounded-xl bg-surface border text-xs font-semibold">
+            <textarea id="ev-box-text" rows="2" placeholder="অফার বা ইভেন্টের বিস্তারিত লেখা (ঐচ্ছিক)" class="w-full p-2 rounded-xl bg-surface border text-xs"></textarea>
+            <input type="text" id="ev-cta-text" placeholder="বাটন লেখা (ঐচ্ছিক — যেমন: অফার দেখুন)" class="w-full p-2 rounded-xl bg-surface border text-xs">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="previewCelebrationFX()" class="py-2.5 px-3 rounded-xl haven-btn-accent font-bold text-xs">অ্যানিমেশন প্রিভিউ</button>
+            <button type="button" onclick="stopCelebrationFX(false)" class="py-2.5 px-3 rounded-xl haven-btn-ghost font-bold text-xs">প্রিভিউ থামান</button>
+          </div>
+          <button type="button" onclick="saveEvent2027Settings()" class="w-full haven-btn-primary font-bold py-3 rounded-xl text-sm shadow-md">ইভেন্ট সেভ ও প্রকাশ করুন</button>
         </div>
       </div>
 
@@ -1257,6 +1663,16 @@
     </div>
   </footer>
 
+  <!-- Optional Event Offer Popup Modal (Only opens when Box Mode = 'popup' and content exists) -->
+  <div id="event-offer-modal" class="hidden fixed inset-0 z-[68] bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="if(event.target===this) dismissEventBox()">
+    <div id="event-offer-modal-body" class="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border-2 border-gold bg-espresso text-ivory animate-banner"></div>
+  </div>
+
+  <!-- v4.1 Non-blocking One-Shot Celebration Overlay (Balloons, Confetti, Sparkles & Fireworks Canvas) -->
+  <div id="event-fx-layer" class="hidden fixed inset-0 z-[44] overflow-hidden pointer-events-none" aria-hidden="true"></div>
+  <canvas id="event-fireworks-canvas" class="hidden fixed inset-0 z-[45] pointer-events-none" aria-hidden="true"></canvas>
+  <button type="button" id="event-fx-toggle-btn" onclick="toggleVisitorEventFX()" class="hidden fixed bottom-20 left-3.5 z-40 bg-espresso/95 text-gold-light border border-gold/50 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-xl active:scale-95 transition">✨ FX বন্ধ</button>
+
   <!-- Floating WhatsApp Concierge Button -->
   <a id="float-wa-link" href="https://wa.me/8801605074178" target="_blank" rel="noopener" class="fixed bottom-20 right-4 z-40 bg-[#25D366] text-white p-3.5 rounded-full shadow-2xl hover:scale-105 transition animate-pulse-gold" aria-label="WhatsApp">
     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.172-1.355a9.93 9.93 0 0 0 4.859 1.266h.004c5.515 0 9.968-4.453 9.968-9.969A9.969 9.969 0 0 0 12.031 2Z"/></svg>
@@ -1286,7 +1702,7 @@
     </button>
   </nav>
 
-  <!-- ================= FIREBASE & APPLICATION ENGINE (v3.1) ================= -->
+  <!-- ================= FIREBASE & APPLICATION ENGINE (v4.0) ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
@@ -1490,7 +1906,42 @@
       obsidian: '#0C0C10',
       emerald: '#0B241B',
       navy: '#0E1A2B',
-      pearl: '#121214'
+      pearl: '#121214',
+      custom: '#2B0A14'
+    };
+
+    const DEFAULT_CUSTOM_THEME = {
+      name: "Royal Custom",
+      primary: "#2B0A14",
+      accent: "#D4AF37",
+      bg: "#FAF5F6",
+      surface: "#FFFFFF"
+    };
+
+    const DEFAULT_EVENT_2027 = {
+      enabled: false,
+      updatedAt: 0,
+      showCountdown: true,
+      badge: "SPECIAL EVENT 2027",
+      title: "হ্যাপি নিউ ইয়ার ২০২৭!",
+      sub: "",
+      greeting: "স্বাগতম ২০২৭! সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা!",
+      targetDate: "2027-01-01T00:00",
+      balloons: true,
+      confetti: true,
+      fireworks: true,
+      sparkles: true,
+      intensity: "medium",
+      fxDuration: 8,
+      triggerMode: "always",
+      boxEnabled: true,
+      boxMode: "inline",
+      boxImages: [],
+      offerBadge: "",
+      boxTitle: "",
+      boxText: "",
+      promoCode: "",
+      ctaText: ""
     };
 
     const DEFAULT_CATS = [
@@ -1510,12 +1961,39 @@
       dhakaFee: 70,
       outsideFee: 130,
       freeMin: 2500,
-      waNumber: "8801605074178"
+      waNumber: "8801605074178",
+      defaultTheme: "espresso",
+      lockStoreTheme: false,
+      customTheme: { ...DEFAULT_CUSTOM_THEME },
+      event2027: { ...DEFAULT_EVENT_2027 }
     };
+
+    function mergeStoreSettings(base, incoming) {
+      const b = base || DEFAULT_SETTINGS;
+      const inc = incoming || {};
+      const bEv = b.event2027 || {};
+      const iEv = inc.event2027 || {};
+      const useIncomingEv = Number(iEv.updatedAt || 0) >= Number(bEv.updatedAt || 0);
+      const mergedEv = useIncomingEv
+        ? { ...DEFAULT_EVENT_2027, ...bEv, ...iEv }
+        : { ...DEFAULT_EVENT_2027, ...iEv, ...bEv };
+      if (!Array.isArray(mergedEv.boxImages)) mergedEv.boxImages = [];
+      return {
+        ...DEFAULT_SETTINGS,
+        ...b,
+        ...inc,
+        customTheme: { ...DEFAULT_CUSTOM_THEME, ...(b.customTheme || {}), ...(inc.customTheme || {}) },
+        event2027: mergedEv
+      };
+    }
+
+    const _initialSettings = mergeStoreSettings(DEFAULT_SETTINGS, safeJsonParse('haven_settings', {}));
+    const _savedUserTheme = localStorage.getItem('haven_theme');
+    const _bootTheme = (_initialSettings.lockStoreTheme || !_savedUserTheme) ? (_initialSettings.defaultTheme || 'espresso') : _savedUserTheme;
 
     const state = {
       lang: localStorage.getItem('haven_lang') || 'bn',
-      theme: localStorage.getItem('haven_theme') || 'espresso',
+      theme: THEME_META_HEX[_bootTheme] ? _bootTheme : 'espresso',
       categories: safeJsonParse('haven_categories', DEFAULT_CATS),
       banners: safeJsonParse('haven_banners', DEFAULT_BANNERS),
       products: safeJsonParse('haven_products', []),
@@ -1523,7 +2001,7 @@
       orders: safeJsonParse('haven_orders', []),
       reviews: safeJsonParse('haven_reviews', []),
       coupons: safeJsonParse('haven_coupons', []),
-      storeSettings: { ...DEFAULT_SETTINGS, ...safeJsonParse('haven_settings', {}) },
+      storeSettings: _initialSettings,
       cart: safeJsonParse('haven_cart', []),
       wishlist: safeJsonParse('haven_wishlist', []),
       recentlyViewed: safeJsonParse('haven_recent', []),
@@ -1782,12 +2260,72 @@
     }
 
     // ---------- THEME & LANGUAGE ----------
-    window.setStoreTheme = (themeName) => {
+    const CUSTOM_CSS_VARS = ['--c-espresso','--c-espresso-light','--c-espresso-soft','--c-gold','--c-gold-light','--c-gold-dark','--c-ivory','--c-ivory-dark','--c-surface','--c-on-primary','--c-on-accent','--hex-theme'];
+
+    function sanitizeHex(val, fallback) {
+      const s = String(val || '').trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+      return fallback;
+    }
+
+    function hexToRgbTuple(hex) {
+      const h = sanitizeHex(hex, '#140C07').slice(1);
+      return [parseInt(h.slice(0,2), 16), parseInt(h.slice(2,4), 16), parseInt(h.slice(4,6), 16)];
+    }
+
+    function shiftHex(hex, delta) {
+      const [r, g, b] = hexToRgbTuple(hex);
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      const nr = clamp(r + delta), ng = clamp(g + delta), nb = clamp(b + delta);
+      return '#' + [nr, ng, nb].map(x => x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    }
+
+    function applyCustomThemeVars(ct) {
+      const c = { ...DEFAULT_CUSTOM_THEME, ...(ct || {}) };
+      const primary = sanitizeHex(c.primary, DEFAULT_CUSTOM_THEME.primary);
+      const accent = sanitizeHex(c.accent, DEFAULT_CUSTOM_THEME.accent);
+      const bg = sanitizeHex(c.bg, DEFAULT_CUSTOM_THEME.bg);
+      const surface = sanitizeHex(c.surface, DEFAULT_CUSTOM_THEME.surface);
+      THEME_META_HEX.custom = primary;
+      const root = document.documentElement;
+      root.style.setProperty('--c-espresso', hexToRgbTuple(primary).join(' '));
+      root.style.setProperty('--c-espresso-light', hexToRgbTuple(shiftHex(primary, 18)).join(' '));
+      root.style.setProperty('--c-espresso-soft', hexToRgbTuple(shiftHex(primary, 34)).join(' '));
+      root.style.setProperty('--c-gold', hexToRgbTuple(accent).join(' '));
+      root.style.setProperty('--c-gold-light', hexToRgbTuple(shiftHex(accent, 42)).join(' '));
+      root.style.setProperty('--c-gold-dark', hexToRgbTuple(shiftHex(accent, -40)).join(' '));
+      root.style.setProperty('--c-ivory', hexToRgbTuple(bg).join(' '));
+      root.style.setProperty('--c-ivory-dark', hexToRgbTuple(shiftHex(bg, -16)).join(' '));
+      root.style.setProperty('--c-surface', hexToRgbTuple(surface).join(' '));
+      const _lum = (hex) => { const [r, g, b] = hexToRgbTuple(hex); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+      root.style.setProperty('--c-on-primary', _lum(primary) > 0.62 ? '20 12 7' : '255 255 255');
+      root.style.setProperty('--c-on-accent', _lum(accent) > 0.62 ? '20 12 7' : '255 255 255');
+      root.style.setProperty('--hex-theme', primary);
+    }
+
+    function clearCustomThemeVars() {
+      const root = document.documentElement;
+      CUSTOM_CSS_VARS.forEach(v => root.style.removeProperty(v));
+    }
+
+    function refreshDrawerCustomSwatch() {
+      const ct = { ...DEFAULT_CUSTOM_THEME, ...(state.storeSettings.customTheme || {}) };
+      const dot = document.getElementById('custom-theme-dot');
+      const lbl = document.getElementById('custom-theme-drawer-label');
+      if (dot) dot.style.background = `linear-gradient(135deg,${sanitizeHex(ct.primary,'#2B0A14')} 50%,${sanitizeHex(ct.accent,'#D4AF37')} 50%)`;
+      if (lbl) lbl.textContent = ct.name || 'Royal Custom';
+      THEME_META_HEX.custom = sanitizeHex(ct.primary, '#2B0A14');
+    }
+
+    window.setStoreTheme = (themeName, skipSave = false) => {
       state.theme = THEME_META_HEX[themeName] ? themeName : 'espresso';
-      localStorage.setItem('haven_theme', state.theme);
+      if (!skipSave) localStorage.setItem('haven_theme', state.theme);
       document.documentElement.setAttribute('data-theme', state.theme);
+      if (state.theme === 'custom') applyCustomThemeVars(state.storeSettings.customTheme);
+      else clearCustomThemeVars();
+      refreshDrawerCustomSwatch();
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', THEME_META_HEX[state.theme]);
+      if (metaTheme) metaTheme.setAttribute('content', THEME_META_HEX[state.theme] || '#140C07');
       document.querySelectorAll('.theme-opt-btn').forEach(btn => {
         const isActive = btn.dataset.themeBtn === state.theme;
         btn.className = `theme-opt-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition ${isActive ? 'bg-espresso text-gold-light border-gold' : 'bg-ivory text-espresso border-espresso/15'}`;
@@ -1849,6 +2387,10 @@
       const dw = document.getElementById('drawer-wa-display'); if (dw) dw.textContent = `WhatsApp: ${localNum}`;
       const fp = document.getElementById('footer-wa-pretty'); if (fp) fp.textContent = localNum;
       const fs = document.getElementById('footer-wa-sub'); if (fs) fs.textContent = `+${cleanWa} (WhatsApp & Call Support)`;
+
+      refreshDrawerCustomSwatch();
+      if (state.theme === 'custom') applyCustomThemeVars(s.customTheme);
+      if (typeof renderEvent2027UI === 'function') renderEvent2027UI();
     }
 
     // ---------- REAL-TIME FIRESTORE SYNC ----------
@@ -1951,8 +2493,18 @@
 
       onSnapshot(doc(db, "config", "storeSettings"), (docSnap) => {
         if (docSnap.exists()) {
-          state.storeSettings = { ...DEFAULT_SETTINGS, ...docSnap.data() };
+          const incoming = docSnap.data() || {};
+          const localEvTs = Number(state.storeSettings?.event2027?.updatedAt || 0);
+          const incEvTs = Number(incoming?.event2027?.updatedAt || 0);
+          if (incEvTs > 0 && incEvTs < localEvTs) return;
+          state.storeSettings = mergeStoreSettings(state.storeSettings, incoming);
           saveLocalCache('haven_settings', state.storeSettings);
+          const hasLocalTheme = !!localStorage.getItem('haven_theme');
+          if (state.storeSettings.lockStoreTheme || !hasLocalTheme) {
+            setStoreTheme(state.storeSettings.defaultTheme || 'espresso', true);
+          } else if (state.theme === 'custom') {
+            applyCustomThemeVars(state.storeSettings.customTheme);
+          }
           applyStoreSettingsToUI();
           renderCart();
           renderAdmin();
@@ -2087,58 +2639,108 @@
       }
     };
 
-    // ---------- SPLIT-LAYOUT DYNAMIC HIGHLIGHT SLIDER (ZERO BLUR, CRISP PRODUCT!) ----------
+    // ---------- FLEXIBLE HIGHLIGHT SLIDER v4.0 (Image-Only, Overlay, Split, Text + Smart Height) ----------
     function buildBannerMarkup(b, isPreview = false) {
       const img = b.image || '';
-      const badge = esc(b.badge || 'FEATURED');
-      const title = esc(b.title || 'H Ʌ V Ξ N Collection');
-      const sub = esc(b.sub || '');
-      const cta = esc(b.cta || 'Shop Now');
+      const rawBadge = String(b.badge || '').trim();
+      const rawTitle = String(b.title || '').trim();
+      const rawSub = String(b.sub || '').trim();
+      const rawCta = String(b.cta || '').trim();
+      const badge = esc(rawBadge);
+      const title = esc(rawTitle);
+      const sub = esc(rawSub);
+      const cta = esc(rawCta);
+      const hasText = !!(rawBadge || rawTitle || rawSub || rawCta);
       const hasProdLink = !!b.productId;
       const clickAttr = (!isPreview && hasProdLink) ? `onclick="openProductDetail('${esc(b.productId)}')"` : '';
-      const minH = isPreview ? 'min-h-[150px]' : 'min-h-[195px] sm:min-h-[225px]';
+      const fitClass = (b.imgFit === 'cover') ? 'object-cover' : 'object-contain';
+      const heightKey = b.height || 'compact';
+      const heightCls = isPreview
+        ? ({ compact: 'h-[125px]', medium: 'h-[155px]', tall: 'h-[190px]', auto: 'min-h-[110px]' }[heightKey] || 'h-[125px]')
+        : ({ compact: 'h-[138px] sm:h-[172px]', medium: 'h-[185px] sm:h-[225px]', tall: 'h-[235px] sm:h-[285px]', auto: 'min-h-[100px]' }[heightKey] || 'h-[138px] sm:h-[172px]');
 
-      if (img) {
+      let layout = b.layout || 'auto';
+      if (layout === 'auto') {
+        if (img && !hasText) layout = 'full';
+        else if (img && hasText) layout = 'overlay';
+        else layout = 'text';
+      }
+
+      // 1. Pure Full-Frame Image Banner (no split, no text clutter, zero blur!)
+      if (img && layout !== 'text' && (layout === 'full' || (!hasText && layout !== 'split'))) {
+        const imgTag = (heightKey === 'auto')
+          ? `<img src="${esc(img)}" alt="${title || 'H Ʌ V Ξ N Banner'}" class="w-full h-auto max-h-[360px] ${fitClass} block" />`
+          : `<img src="${esc(img)}" alt="${title || 'H Ʌ V Ξ N Banner'}" class="w-full h-full ${fitClass} block" />`;
         return `
-          <div class="animate-banner grid grid-cols-12 items-stretch ${minH} w-full">
-            <div class="col-span-7 bg-espresso p-4 sm:p-6 flex flex-col justify-center gap-2 relative z-10 border-r border-gold/25">
-              <span class="inline-block self-start text-[9px] sm:text-[10px] font-bold tracking-[0.2em] bg-gold text-espresso px-2.5 py-0.5 rounded-full uppercase shadow">${badge}</span>
-              <h1 class="${isPreview ? 'text-sm' : 'text-lg sm:text-2xl'} font-bold text-ivory leading-snug">${title}</h1>
-              ${sub ? `<p class="${isPreview ? 'text-[10px]' : 'text-[11px] sm:text-xs'} text-ivory/85 leading-relaxed line-clamp-3">${sub}</p>` : ''}
-              ${!isPreview ? `
-                <button type="button" ${clickAttr || `onclick="document.getElementById('product-grid').scrollIntoView({behavior:'smooth'})"`} class="self-start mt-1 bg-gold/15 hover:bg-gold hover:text-espresso border border-gold/60 text-gold-light text-[10px] sm:text-[11px] font-bold px-3 py-1.5 rounded-full transition">
-                  ${cta} →
-                </button>` : `<span class="self-start mt-1 text-[9px] text-gold-light border border-gold/40 px-2 py-0.5 rounded-full">${cta} →</span>`}
-            </div>
-            <div class="col-span-5 banner-showcase-bg p-2 sm:p-3 flex items-center justify-center relative overflow-hidden ${hasProdLink && !isPreview ? 'cursor-pointer' : ''}" ${clickAttr}>
-              <div class="absolute inset-2 rounded-xl border border-gold/30 pointer-events-none"></div>
-              <img src="${esc(img)}" alt="${title}" class="relative z-10 w-full ${isPreview ? 'h-32' : 'h-40 sm:h-48'} object-contain drop-shadow-md rounded-lg transition duration-300" />
+          <div class="animate-banner relative w-full ${heightKey === 'auto' ? '' : heightCls} bg-espresso flex items-center justify-center overflow-hidden ${hasProdLink && !isPreview ? 'cursor-pointer' : ''}" ${clickAttr}>
+            ${imgTag}
+          </div>`;
+      }
+
+      // 2. Full-Frame Image + Crisp Bottom Text Scrim (Zero Blur!)
+      if (img && layout === 'overlay') {
+        const overlayH = (heightKey === 'auto') ? 'min-h-[145px] sm:min-h-[180px]' : heightCls;
+        return `
+          <div class="animate-banner relative w-full ${overlayH} bg-espresso overflow-hidden ${hasProdLink && !isPreview ? 'cursor-pointer' : ''}" ${clickAttr}>
+            <img src="${esc(img)}" alt="${title || 'H Ʌ V Ξ N Banner'}" class="${heightKey === 'auto' ? 'w-full h-auto max-h-[340px]' : 'absolute inset-0 w-full h-full'} ${fitClass} block" />
+            <div class="absolute inset-0 banner-scrim pointer-events-none"></div>
+            <div class="${heightKey === 'auto' ? 'absolute inset-x-0 bottom-0' : 'relative z-10 h-full flex flex-col justify-end'} p-3.5 sm:p-5 gap-1">
+              ${badge ? `<span class="inline-block self-start text-[9px] font-bold tracking-[0.18em] bg-gold text-espresso px-2 py-0.5 rounded-full uppercase shadow">${badge}</span>` : ''}
+              ${title ? `<h1 class="${isPreview ? 'text-sm' : 'text-base sm:text-xl'} font-bold text-white leading-tight drop-shadow">${title}</h1>` : ''}
+              ${sub ? `<p class="${isPreview ? 'text-[10px]' : 'text-[11px] sm:text-xs'} text-white/90 leading-snug line-clamp-2 drop-shadow">${sub}</p>` : ''}
+              ${cta ? (!isPreview
+                ? `<button type="button" ${clickAttr || `onclick="document.getElementById('product-grid').scrollIntoView({behavior:'smooth'})"`} class="self-start mt-1 bg-gold text-espresso text-[10px] font-bold px-3 py-1 rounded-full shadow">${cta} →</button>`
+                : `<span class="self-start mt-1 bg-gold text-espresso text-[9px] font-bold px-2.5 py-0.5 rounded-full">${cta} →</span>`) : ''}
             </div>
           </div>`;
       }
 
-      // Clean luxury full-width slide when no image is attached
+      // 3. Classic Optional Split Layout
+      if (img && layout === 'split') {
+        const splitMinH = isPreview ? 'min-h-[120px]' : ({ compact: 'min-h-[135px] sm:min-h-[168px]', medium: 'min-h-[175px] sm:min-h-[215px]', tall: 'min-h-[225px] sm:min-h-[270px]', auto: 'min-h-[135px]' }[heightKey] || 'min-h-[135px]');
+        const imgH = isPreview ? 'h-24' : ({ compact: 'h-28 sm:h-36', medium: 'h-36 sm:h-44', tall: 'h-48 sm:h-56', auto: 'max-h-56' }[heightKey] || 'h-28 sm:h-36');
+        return `
+          <div class="animate-banner grid grid-cols-12 items-stretch ${splitMinH} w-full">
+            <div class="col-span-7 bg-espresso p-3 sm:p-5 flex flex-col justify-center gap-1.5 relative z-10 border-r border-gold/25">
+              ${badge ? `<span class="inline-block self-start text-[9px] font-bold tracking-[0.18em] bg-gold text-espresso px-2 py-0.5 rounded-full uppercase shadow">${badge}</span>` : ''}
+              ${title ? `<h1 class="${isPreview ? 'text-xs' : 'text-sm sm:text-xl'} font-bold text-ivory leading-snug">${title}</h1>` : ''}
+              ${sub ? `<p class="${isPreview ? 'text-[9px]' : 'text-[10px] sm:text-xs'} text-ivory/85 leading-relaxed line-clamp-2">${sub}</p>` : ''}
+              ${cta ? (!isPreview
+                ? `<button type="button" ${clickAttr || `onclick="document.getElementById('product-grid').scrollIntoView({behavior:'smooth'})"`} class="self-start mt-0.5 bg-gold/15 hover:bg-gold hover:text-espresso border border-gold/60 text-gold-light text-[10px] font-bold px-2.5 py-1 rounded-full transition">${cta} →</button>`
+                : `<span class="self-start mt-0.5 text-[9px] text-gold-light border border-gold/40 px-2 py-0.5 rounded-full">${cta} →</span>`) : ''}
+            </div>
+            <div class="col-span-5 banner-showcase-bg p-1.5 sm:p-2.5 flex items-center justify-center relative overflow-hidden ${hasProdLink && !isPreview ? 'cursor-pointer' : ''}" ${clickAttr}>
+              <div class="absolute inset-1.5 rounded-xl border border-gold/30 pointer-events-none"></div>
+              <img src="${esc(img)}" alt="${title || 'H Ʌ V Ξ N Banner'}" class="relative z-10 w-full ${imgH} ${fitClass} drop-shadow-md rounded-lg transition duration-300" />
+            </div>
+          </div>`;
+      }
+
+      // 4. Clean Luxury Text-Only Banner
+      const textPad = (heightKey === 'tall') ? 'py-7 px-5 sm:py-9 sm:px-7' : (heightKey === 'medium' ? 'py-5 px-4 sm:py-6 sm:px-6' : 'py-3.5 px-4 sm:py-5 sm:px-6');
       return `
-        <div class="animate-banner ${minH} p-5 sm:p-7 flex flex-col justify-center gap-2 relative overflow-hidden bg-espresso">
-          <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full border-[12px] border-gold/15 pointer-events-none"></div>
-          <div class="absolute right-8 top-4 w-16 h-16 rounded-full border border-gold/25 pointer-events-none"></div>
-          <span class="inline-block self-start text-[10px] font-bold tracking-[0.2em] bg-gold text-espresso px-2.5 py-0.5 rounded-full uppercase shadow">${badge}</span>
-          <h1 class="${isPreview ? 'text-base' : 'text-xl sm:text-2xl'} font-bold text-ivory leading-snug max-w-[85%]">${title}</h1>
-          ${sub ? `<p class="text-xs text-ivory/85 max-w-[85%] leading-relaxed">${sub}</p>` : ''}
-          ${!isPreview ? `<button type="button" ${clickAttr || `onclick="document.getElementById('product-grid').scrollIntoView({behavior:'smooth'})"`} class="self-start mt-1 bg-gold text-espresso text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow">${cta} →</button>` : ''}
+        <div class="animate-banner ${textPad} flex flex-col justify-center gap-1.5 relative overflow-hidden bg-espresso ${hasProdLink && !isPreview ? 'cursor-pointer' : ''}" ${clickAttr}>
+          <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full border-[10px] border-gold/15 pointer-events-none"></div>
+          <div class="absolute right-8 top-3 w-12 h-12 rounded-full border border-gold/25 pointer-events-none"></div>
+          ${badge ? `<span class="inline-block self-start text-[9px] sm:text-[10px] font-bold tracking-[0.18em] bg-gold text-espresso px-2 py-0.5 rounded-full uppercase shadow">${badge}</span>` : ''}
+          ${title ? `<h1 class="${isPreview ? 'text-sm' : 'text-lg sm:text-2xl'} font-bold text-ivory leading-snug max-w-[90%]">${title}</h1>` : (!img ? `<h1 class="text-sm font-bold text-ivory/80">H Ʌ V Ξ N Collection</h1>` : '')}
+          ${sub ? `<p class="${isPreview ? 'text-[10px]' : 'text-[11px] sm:text-xs'} text-ivory/85 max-w-[90%] leading-relaxed">${sub}</p>` : ''}
+          ${cta && !isPreview ? `<button type="button" ${clickAttr || `onclick="document.getElementById('product-grid').scrollIntoView({behavior:'smooth'})"`} class="self-start mt-1 bg-gold text-espresso text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full shadow">${cta} →</button>` : ''}
         </div>`;
     }
 
     function renderBanner() {
       const container = document.getElementById('banner-container');
       const dots = document.getElementById('banner-dots');
+      const ctrlRow = document.getElementById('banner-controls-row');
       if (!container || !dots) return;
       if (!state.banners.length) state.banners = DEFAULT_BANNERS;
       if (state.currentSlide >= state.banners.length) state.currentSlide = 0;
       const b = state.banners[state.currentSlide];
       container.innerHTML = buildBannerMarkup(b, false);
+      if (ctrlRow) ctrlRow.classList.toggle('hidden', state.banners.length <= 1);
       dots.innerHTML = state.banners.map((_, idx) => `
-        <button type="button" onclick="setSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${idx === state.currentSlide ? 'w-6 bg-espresso' : 'w-2 bg-espresso/25'}"></button>
+        <button type="button" onclick="setSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all ${idx === state.currentSlide ? 'w-5 bg-espresso' : 'w-1.5 bg-espresso/25'}"></button>
       `).join('');
     }
 
@@ -3526,12 +4128,13 @@
 
     // ---------- ADMIN: TABS & FORM BUILDERS ----------
     window.switchAdminTab = (tab, btn) => {
-      ['products', 'orders', 'reviews', 'categories', 'banners', 'storeops', 'settings'].forEach(t => {
+      ['products', 'orders', 'reviews', 'categories', 'banners', 'appearance', 'storeops', 'settings'].forEach(t => {
         document.getElementById(`admin-tab-${t}`)?.classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.admin-tab').forEach(b => b.className = 'admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white border whitespace-nowrap');
       if (btn) btn.className = 'admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-espresso text-gold whitespace-nowrap';
       if (tab === 'banners') updateBannerLivePreview();
+      if (tab === 'appearance') populateAppearanceForm(!appearanceDirty);
       renderAdmin();
     };
 
@@ -3939,17 +4542,23 @@
       renderCategoriesUI(); renderAdmin();
     };
 
-    // ---------- ADMIN: BANNERS (With Live Preview & Edit!) & YOUTUBE ----------
+    // ---------- ADMIN: BANNERS v4.0 (Optional Text, Full-Image, Overlay, Split, Height & Fit) ----------
     window.updateBannerLivePreview = () => {
       const box = document.getElementById('admin-banner-live-preview');
       if (!box) return;
-      const b = {
-        badge: document.getElementById('b-badge')?.value || 'NEW ARRIVAL',
-        title: document.getElementById('b-title')?.value || 'শিরোনাম এখানে দেখাবে',
-        sub: document.getElementById('b-sub')?.value || 'ছোট বিবরণ এখানে স্পষ্টভাবে দেখাবে — কোনো ব্লার হবে না।',
-        cta: document.getElementById('b-cta')?.value || 'Shop Now',
-        image: document.getElementById('b-image-data')?.value || document.getElementById('b-image-url')?.value.trim() || ''
-      };
+      const img = document.getElementById('b-image-data')?.value || document.getElementById('b-image-url')?.value.trim() || '';
+      const badge = document.getElementById('b-badge')?.value.trim() || '';
+      const title = document.getElementById('b-title')?.value.trim() || '';
+      const sub = document.getElementById('b-sub')?.value.trim() || '';
+      const cta = document.getElementById('b-cta')?.value.trim() || '';
+      const layout = document.getElementById('b-layout')?.value || 'auto';
+      const height = document.getElementById('b-height')?.value || 'compact';
+      const imgFit = document.getElementById('b-img-fit')?.value || 'contain';
+
+      const nothingEntered = !img && !badge && !title && !sub && !cta;
+      const b = nothingEntered
+        ? { badge: 'PREVIEW', title: 'ছবি আপলোড করুন অথবা লেখা লিখুন', sub: 'লেখা না দিয়ে শুধু ছবির ব্যানারও তৈরি করা যাবে।', cta: '', image: '', layout, height, imgFit }
+        : { badge, title, sub, cta, image: img, layout, height, imgFit };
       box.innerHTML = buildBannerMarkup(b, true);
     };
 
@@ -3957,7 +4566,7 @@
       const f = e.target.files?.[0];
       if (!f) return;
       showToast("ব্যানার ছবি প্রসেস হচ্ছে...");
-      const dataUrl = await compressImageFile(f, 960, 0.82);
+      const dataUrl = await compressImageFile(f, 1080, 0.84);
       if (dataUrl) {
         document.getElementById('b-image-data').value = dataUrl;
         updateBannerLivePreview();
@@ -3981,6 +4590,9 @@
       document.getElementById('b-link-product').value = '';
       document.getElementById('b-image-data').value = '';
       document.getElementById('b-image-url').value = '';
+      document.getElementById('b-layout').value = 'auto';
+      document.getElementById('b-height').value = 'compact';
+      document.getElementById('b-img-fit').value = 'contain';
       document.getElementById('banner-form-title').textContent = '+ হাইলাইট স্লাইড যোগ করুন';
       document.getElementById('save-banner-btn').textContent = 'স্লাইড সেভ করুন';
       updateBannerLivePreview();
@@ -3995,6 +4607,9 @@
       document.getElementById('b-sub').value = b.sub || '';
       document.getElementById('b-cta').value = b.cta || '';
       document.getElementById('b-link-product').value = b.productId || '';
+      document.getElementById('b-layout').value = b.layout || 'auto';
+      document.getElementById('b-height').value = b.height || 'compact';
+      document.getElementById('b-img-fit').value = b.imgFit || 'contain';
       if (isPublicHttpUrl(b.image)) {
         document.getElementById('b-image-url').value = b.image;
         document.getElementById('b-image-data').value = '';
@@ -4002,7 +4617,7 @@
         document.getElementById('b-image-data').value = b.image || '';
         document.getElementById('b-image-url').value = '';
       }
-      document.getElementById('banner-form-title').textContent = `স্লাইড এডিট: ${b.badge || ''}`;
+      document.getElementById('banner-form-title').textContent = `স্লাইড এডিট: ${b.badge || b.title || 'ছবি ব্যানার'}`;
       document.getElementById('save-banner-btn').textContent = 'স্লাইড আপডেট করুন';
       updateBannerLivePreview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4012,18 +4627,29 @@
       e.preventDefault();
       const id = document.getElementById('edit-banner-id').value || ('b_' + Date.now());
       let imgVal = document.getElementById('b-image-data').value || document.getElementById('b-image-url').value.trim() || '';
+      const badgeVal = document.getElementById('b-badge').value.trim();
+      const titleVal = document.getElementById('b-title').value.trim();
+      const subVal = document.getElementById('b-sub').value.trim();
+      const ctaVal = document.getElementById('b-cta').value.trim();
+      if (!imgVal && !badgeVal && !titleVal && !subVal) {
+        showToast("কমপক্ষে একটি ছবি অথবা শিরোনাম/ব্যাজ দিন!");
+        return;
+      }
       if (imgVal.startsWith('data:')) {
         const up = await tryUploadToStorage(imgVal, 'banners');
         if (up) imgVal = up;
       }
       const bObj = {
         id,
-        badge: document.getElementById('b-badge').value.trim(),
-        title: document.getElementById('b-title').value.trim(),
-        sub: document.getElementById('b-sub').value.trim(),
-        cta: document.getElementById('b-cta').value.trim() || 'Shop Now',
+        badge: badgeVal,
+        title: titleVal,
+        sub: subVal,
+        cta: ctaVal,
         productId: document.getElementById('b-link-product').value || '',
         image: imgVal,
+        layout: document.getElementById('b-layout').value || 'auto',
+        height: document.getElementById('b-height').value || 'compact',
+        imgFit: document.getElementById('b-img-fit').value || 'contain',
         createdAt: Date.now()
       };
       const exIdx = state.banners.findIndex(x => x.id === id);
@@ -4197,13 +4823,13 @@
     };
 
     window.saveStoreSettings = async () => {
-      const s = {
+      const s = mergeStoreSettings(state.storeSettings, {
         topBarText: document.getElementById('set-topbar').value.trim() || DEFAULT_SETTINGS.topBarText,
         dhakaFee: Math.max(0, Number(document.getElementById('set-dhaka-fee').value || 70)),
         outsideFee: Math.max(0, Number(document.getElementById('set-outside-fee').value || 130)),
         freeMin: Math.max(0, Number(document.getElementById('set-free-min').value || 2500)),
         waNumber: document.getElementById('set-wa-number').value.replace(/[^0-9]/g, '') || '8801605074178'
-      };
+      });
       state.storeSettings = s;
       saveLocalCache('haven_settings', s);
       if (db) { try { await setDoc(doc(db, "config", "storeSettings"), s); } catch (e) {} }
@@ -4211,6 +4837,741 @@
       renderCart();
       showToast("ডেলিভারি ও স্টোর সেটিংস আপডেট হয়েছে!");
     };
+
+    // ---------- v4.0 CUSTOM THEME STUDIO ----------
+    window.syncColorHex = (colorId, hexId) => {
+      const c = document.getElementById(colorId);
+      const h = document.getElementById(hexId);
+      if (c && h) h.value = String(c.value || '').toUpperCase();
+    };
+    window.syncHexColor = (hexId, colorId) => {
+      const h = document.getElementById(hexId);
+      const c = document.getElementById(colorId);
+      if (h && c && /^#[0-9a-fA-F]{6}$/.test(h.value.trim())) {
+        c.value = h.value.trim().toUpperCase();
+      }
+    };
+    window.applyCustomThemePreset = (name, primary, accent, bg, surface) => {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('ct-name', name);
+      setVal('ct-primary', primary); setVal('ct-primary-hex', primary);
+      setVal('ct-accent', accent); setVal('ct-accent-hex', accent);
+      setVal('ct-bg', bg); setVal('ct-bg-hex', bg);
+      setVal('ct-surface', surface); setVal('ct-surface-hex', surface);
+      setVal('cfg-default-theme', 'custom');
+      updateThemeLivePreview();
+      showToast(`${name} প্রিসেট লোড হয়েছে — সেভ করুন।`);
+    };
+
+    window.updateThemeLivePreview = () => {
+      const box = document.getElementById('admin-theme-live-preview');
+      if (!box) return;
+      const nm = esc(document.getElementById('ct-name')?.value.trim() || 'Royal Custom');
+      const p = sanitizeHex(document.getElementById('ct-primary')?.value, DEFAULT_CUSTOM_THEME.primary);
+      const a = sanitizeHex(document.getElementById('ct-accent')?.value, DEFAULT_CUSTOM_THEME.accent);
+      const bg = sanitizeHex(document.getElementById('ct-bg')?.value, DEFAULT_CUSTOM_THEME.bg);
+      const sf = sanitizeHex(document.getElementById('ct-surface')?.value, DEFAULT_CUSTOM_THEME.surface);
+      box.innerHTML = `
+        <div style="background:${bg};color:${p};" class="p-3 space-y-2">
+          <div style="background:${p};color:${a};border-bottom:2px solid ${a};" class="px-3 py-2 rounded-xl flex items-center justify-between">
+            <span class="font-serif font-bold text-xs tracking-widest">H Ʌ V Ξ N</span>
+            <span style="background:${a};color:${p};" class="text-[9px] font-bold px-2 py-0.5 rounded-full">${nm}</span>
+          </div>
+          <div style="background:${sf};border:1px solid ${a}55;" class="p-2.5 rounded-xl flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold" style="color:${p};">লাক্সারি প্রোডাক্ট কার্ড</p>
+              <p class="text-[10px]" style="color:${p}AA;">প্রিমিয়াম ফিনিশ ও রঙের সামঞ্জস্য</p>
+            </div>
+            <span style="background:${p};color:${a};" class="text-[10px] font-bold px-2.5 py-1 rounded-lg shrink-0">অর্ডার করুন</span>
+          </div>
+        </div>`;
+    };
+
+    window.populateAppearanceForm = (force = false) => {
+      const s = state.storeSettings;
+      const ct = { ...DEFAULT_CUSTOM_THEME, ...(s.customTheme || {}) };
+      const ev = { ...DEFAULT_EVENT_2027, ...(s.event2027 || {}) };
+      if (!force && appearanceDirty) return;
+      const tabEl = document.getElementById('admin-tab-appearance');
+      if (tabEl && !tabEl.dataset.dirtyBound) {
+        tabEl.dataset.dirtyBound = '1';
+        tabEl.addEventListener('input', () => { appearanceDirty = true; });
+        tabEl.addEventListener('change', () => { appearanceDirty = true; });
+      }
+      const setIfIdle = (id, val, isCheck = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!force && document.activeElement === el) return;
+        if (isCheck) el.checked = !!val;
+        else el.value = val;
+      };
+      setIfIdle('cfg-default-theme', s.defaultTheme || 'espresso');
+      setIfIdle('cfg-lock-theme', !!s.lockStoreTheme, true);
+      setIfIdle('ct-name', ct.name || 'Royal Custom');
+      const prim = sanitizeHex(ct.primary, DEFAULT_CUSTOM_THEME.primary);
+      const acc = sanitizeHex(ct.accent, DEFAULT_CUSTOM_THEME.accent);
+      const bg = sanitizeHex(ct.bg, DEFAULT_CUSTOM_THEME.bg);
+      const surf = sanitizeHex(ct.surface, DEFAULT_CUSTOM_THEME.surface);
+      setIfIdle('ct-primary', prim); setIfIdle('ct-primary-hex', prim);
+      setIfIdle('ct-accent', acc); setIfIdle('ct-accent-hex', acc);
+      setIfIdle('ct-bg', bg); setIfIdle('ct-bg-hex', bg);
+      setIfIdle('ct-surface', surf); setIfIdle('ct-surface-hex', surf);
+      updateThemeLivePreview();
+
+      setIfIdle('ev-enabled', !!ev.enabled, true);
+      setIfIdle('ev-show-countdown', ev.showCountdown !== false, true);
+      setIfIdle('ev-badge', ev.badge || '');
+      setIfIdle('ev-title', ev.title || '');
+      setIfIdle('ev-sub', ev.sub || '');
+      setIfIdle('ev-greeting', ev.greeting || '');
+      setIfIdle('ev-target-dt', ev.targetDate || '2027-01-01T00:00');
+      setIfIdle('ev-balloons', ev.balloons !== false, true);
+      setIfIdle('ev-confetti', ev.confetti !== false, true);
+      setIfIdle('ev-fireworks', ev.fireworks !== false, true);
+      setIfIdle('ev-sparkles', ev.sparkles !== false, true);
+      setIfIdle('ev-intensity', ev.intensity || 'medium');
+      setIfIdle('ev-fx-duration', String(ev.fxDuration || 8));
+      setIfIdle('ev-trigger-mode', ev.triggerMode || 'always');
+      setIfIdle('ev-box-enabled', ev.boxEnabled !== false, true);
+      setIfIdle('ev-box-mode', ev.boxMode || 'inline');
+      setIfIdle('ev-offer-badge', ev.offerBadge || '');
+      setIfIdle('ev-promo-code', ev.promoCode || '');
+      setIfIdle('ev-box-title', ev.boxTitle || '');
+      setIfIdle('ev-box-text', ev.boxText || '');
+      setIfIdle('ev-cta-text', ev.ctaText || '');
+      evFormImages = Array.isArray(ev.boxImages) ? [...ev.boxImages] : [];
+      if (typeof renderEventBoxImagesPreview === 'function') renderEventBoxImagesPreview();
+      if (typeof updateEventStatusBadge === 'function') updateEventStatusBadge(ev);
+    };
+
+    window.saveAppearanceTheme = async () => {
+      const defTheme = document.getElementById('cfg-default-theme')?.value || 'espresso';
+      const lockTheme = !!document.getElementById('cfg-lock-theme')?.checked;
+      const customTheme = {
+        name: document.getElementById('ct-name')?.value.trim() || 'Royal Custom',
+        primary: sanitizeHex(document.getElementById('ct-primary')?.value, DEFAULT_CUSTOM_THEME.primary),
+        accent: sanitizeHex(document.getElementById('ct-accent')?.value, DEFAULT_CUSTOM_THEME.accent),
+        bg: sanitizeHex(document.getElementById('ct-bg')?.value, DEFAULT_CUSTOM_THEME.bg),
+        surface: sanitizeHex(document.getElementById('ct-surface')?.value, DEFAULT_CUSTOM_THEME.surface)
+      };
+      appearanceDirty = false;
+      state.storeSettings = mergeStoreSettings(state.storeSettings, {
+        defaultTheme: THEME_META_HEX[defTheme] ? defTheme : 'espresso',
+        lockStoreTheme: lockTheme,
+        customTheme
+      });
+      saveLocalCache('haven_settings', state.storeSettings);
+      if (db) { try { await setDoc(doc(db, "config", "storeSettings"), state.storeSettings); } catch (e) {} }
+      setStoreTheme(defTheme);
+      applyStoreSettingsToUI();
+      showToast("কাস্টম থিম সেভ ও স্টোরে চালু হয়েছে!");
+    };
+
+    window.resetCustomTheme = async () => {
+      appearanceDirty = false;
+      state.storeSettings = mergeStoreSettings(state.storeSettings, {
+        defaultTheme: 'espresso',
+        lockStoreTheme: false,
+        customTheme: { ...DEFAULT_CUSTOM_THEME }
+      });
+      saveLocalCache('haven_settings', state.storeSettings);
+      if (db) { try { await setDoc(doc(db, "config", "storeSettings"), state.storeSettings); } catch (e) {} }
+      setStoreTheme('espresso');
+      populateAppearanceForm(true);
+      showToast("ডিফল্ট Espresso থিমে ফিরে যাওয়া হয়েছে।");
+    };
+
+    // ---------- v4.1 SPECIAL EVENT ENGINE (Header Line + One-Shot FX + Optional Offer Box with ✕) ----------
+    let eventCountdownTimer = null;
+    let fxRafId = null;
+    let fxFireworkTimer = null;
+    let fxEndTimer = null;
+    let fxHideTimer = null;
+    let fxResizeHandler = null;
+    let fxParticles = [];
+    let appearanceDirty = false;
+    let fxActive = false;
+    let fxHasFinishedOnce = false;
+    let eventBoxDismissed = false;
+    let evBoxSlideIdx = 0;
+    let evFormImages = [];
+    let lastAutoPlayedEvSig = null;
+
+    function syncStickyHeaderOffset() {
+      const shell = document.getElementById('top-sticky-header-shell');
+      if (!shell) return;
+      document.documentElement.style.setProperty('--sticky-header-h', `${shell.offsetHeight}px`);
+    }
+    if (window.ResizeObserver) {
+      const _hdrRo = new ResizeObserver(syncStickyHeaderOffset);
+      const _shell = document.getElementById('top-sticky-header-shell');
+      if (_shell) _hdrRo.observe(_shell);
+    }
+    window.addEventListener('resize', syncStickyHeaderOffset);
+
+    function parseEventTargetMs(str) {
+      const s = String(str || '2027-01-01T00:00').trim();
+      if (!s) return new Date('2027-01-01T00:00:00+06:00').getTime();
+      if (/[+-]\d{2}:\d{2}|Z$/i.test(s)) return new Date(s).getTime();
+      const normalized = s.length === 16 ? (s + ':00+06:00') : (s + '+06:00');
+      const ms = new Date(normalized).getTime();
+      return isNaN(ms) ? new Date('2027-01-01T00:00:00+06:00').getTime() : ms;
+    }
+
+    function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+    function getActiveEventConfig() {
+      return { ...DEFAULT_EVENT_2027, ...(state.storeSettings.event2027 || {}) };
+    }
+
+    function hasEventBoxContent(ev) {
+      if (!ev || !ev.enabled || ev.boxEnabled === false) return false;
+      const imgs = Array.isArray(ev.boxImages) ? ev.boxImages.filter(Boolean) : [];
+      return !!(
+        imgs.length > 0 ||
+        String(ev.offerBadge || '').trim() ||
+        String(ev.boxTitle || '').trim() ||
+        String(ev.boxText || '').trim() ||
+        String(ev.promoCode || '').trim() ||
+        String(ev.ctaText || '').trim()
+      );
+    }
+
+    function updateEventStatusBadge(ev) {
+      const b = document.getElementById('ev-live-status-badge');
+      if (!b) return;
+      if (ev.enabled) {
+        b.textContent = '🟢 ইভেন্ট চালু';
+        b.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 bg-green-50 text-green-700 border-green-300';
+      } else {
+        b.textContent = '⚪ ইভেন্ট বন্ধ';
+        b.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 bg-ivory text-espresso/60 border-espresso/15';
+      }
+    }
+
+    function renderEventBoxImagesPreview() {
+      const grid = document.getElementById('ev-box-images-preview');
+      if (!grid) return;
+      grid.innerHTML = evFormImages.map((src, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-gold/40 aspect-square bg-ivory">
+          <img src="${esc(src)}" alt="Event ${i + 1}" class="w-full h-full object-cover">
+          <button type="button" onclick="removeEventBoxImage(${i})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center shadow">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.handleEventBoxImagesUpload = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      showToast('ছবি প্রসেস হচ্ছে...');
+      for (const file of files) {
+        const dataUrl = await compressImageFile(file, 720, 0.72);
+        if (!dataUrl) continue;
+        const pubUrl = await tryUploadToStorage(dataUrl, 'events');
+        evFormImages.push(pubUrl || dataUrl);
+      }
+      appearanceDirty = true;
+      renderEventBoxImagesPreview();
+      e.target.value = '';
+      showToast(`${files.length}টি ইভেন্ট ছবি যুক্ত হয়েছে!`);
+    };
+
+    window.addEventBoxImageUrl = () => {
+      const input = document.getElementById('ev-box-img-url');
+      const url = (input?.value || '').trim();
+      if (!isPublicHttpUrl(url)) { showToast('সঠিক https:// ছবির লিংক দিন।'); return; }
+      evFormImages.push(url);
+      input.value = '';
+      appearanceDirty = true;
+      renderEventBoxImagesPreview();
+    };
+
+    window.removeEventBoxImage = (idx) => {
+      evFormImages.splice(idx, 1);
+      appearanceDirty = true;
+      renderEventBoxImagesPreview();
+    };
+
+    window.clearEventBoxContent = () => {
+      evFormImages = [];
+      ['ev-offer-badge', 'ev-promo-code', 'ev-box-title', 'ev-box-text', 'ev-cta-text'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      appearanceDirty = true;
+      renderEventBoxImagesPreview();
+      showToast('বক্সের সব কনটেন্ট মুছে ফেলা হয়েছে — সেভ করুন।');
+    };
+
+    window.copyEventPromo = (code) => {
+      const clean = String(code || '').trim().toUpperCase();
+      if (!clean) return;
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(clean).catch(() => {});
+      const cpInput = document.getElementById('cart-coupon-input');
+      if (cpInput) cpInput.value = clean;
+      if (state.cart.length > 0 && state.coupons.some(c => c.code.toUpperCase() === clean && c.active !== false)) {
+        applyCartCoupon();
+        showToast(`প্রোমো কোড "${clean}" কপি ও ব্যাগে যুক্ত হয়েছে!`);
+      } else {
+        showToast(`প্রোমো কোড "${clean}" কপি হয়েছে!`);
+      }
+    };
+
+    window.dismissEventBox = () => {
+      eventBoxDismissed = true;
+      const inlineBox = document.getElementById('event-2027-banner');
+      if (inlineBox) { inlineBox.classList.add('hidden'); inlineBox.innerHTML = ''; }
+      const modal = document.getElementById('event-offer-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.stepEventBoxSlide = (delta) => {
+      const ev = getActiveEventConfig();
+      const imgs = (ev.boxImages || []).filter(Boolean);
+      if (imgs.length <= 1) return;
+      evBoxSlideIdx = (evBoxSlideIdx + delta + imgs.length) % imgs.length;
+      renderEventBoxUI(ev);
+    };
+
+    async function persistEventSettings(ev, toastText) {
+      const now = Date.now();
+      ev.updatedAt = now;
+      eventBoxDismissed = false;
+      evBoxSlideIdx = 0;
+      lastAutoPlayedEvSig = null;
+      fxHasFinishedOnce = false;
+      state.storeSettings = mergeStoreSettings(state.storeSettings, { event2027: ev, updatedAt: now });
+      saveLocalCache('haven_settings', state.storeSettings);
+      appearanceDirty = false;
+      stopCelebrationFX(false);
+      renderEvent2027UI();
+
+      let cloudOk = true;
+      if (db) {
+        try {
+          await setDoc(doc(db, "config", "storeSettings"), { event2027: ev, updatedAt: now }, { merge: true });
+        } catch (err) {
+          cloudOk = false;
+          console.warn("Event cloud sync failed:", err);
+        }
+      }
+      if (!cloudOk) {
+        showToast('লোকালভাবে সেভ হয়েছে, কিন্তু ক্লাউড সিঙ্ক হয়নি (ইন্টারনেট বা Firebase rules চেক করুন)।');
+      } else {
+        showToast(toastText);
+      }
+    }
+
+    window.disableEventCompletely = async () => {
+      const chk = document.getElementById('ev-enabled');
+      if (chk) chk.checked = false;
+      const ev = { ...getActiveEventConfig(), enabled: false };
+      await persistEventSettings(ev, 'ইভেন্ট, হেডার লাইন ও বক্স সম্পূর্ণ বন্ধ করা হয়েছে।');
+    };
+
+    window.saveEvent2027Settings = async () => {
+      const ev = {
+        enabled: !!document.getElementById('ev-enabled')?.checked,
+        showCountdown: !!document.getElementById('ev-show-countdown')?.checked,
+        badge: document.getElementById('ev-badge')?.value.trim() || '',
+        title: document.getElementById('ev-title')?.value.trim() || '',
+        sub: document.getElementById('ev-sub')?.value.trim() || '',
+        greeting: document.getElementById('ev-greeting')?.value.trim() || 'স্বাগতম ২০২৭! সবাইকে নতুন বছরের আন্তরিক শুভেচ্ছা!',
+        targetDate: document.getElementById('ev-target-dt')?.value || '2027-01-01T00:00',
+        balloons: !!document.getElementById('ev-balloons')?.checked,
+        confetti: !!document.getElementById('ev-confetti')?.checked,
+        fireworks: !!document.getElementById('ev-fireworks')?.checked,
+        sparkles: !!document.getElementById('ev-sparkles')?.checked,
+        intensity: document.getElementById('ev-intensity')?.value || 'medium',
+        fxDuration: Math.max(5, Math.min(20, Number(document.getElementById('ev-fx-duration')?.value || 8))),
+        triggerMode: document.getElementById('ev-trigger-mode')?.value || 'always',
+        boxEnabled: !!document.getElementById('ev-box-enabled')?.checked,
+        boxMode: document.getElementById('ev-box-mode')?.value || 'inline',
+        boxImages: [...evFormImages],
+        offerBadge: document.getElementById('ev-offer-badge')?.value.trim() || '',
+        promoCode: (document.getElementById('ev-promo-code')?.value.trim() || '').toUpperCase(),
+        boxTitle: document.getElementById('ev-box-title')?.value.trim() || '',
+        boxText: document.getElementById('ev-box-text')?.value.trim() || '',
+        ctaText: document.getElementById('ev-cta-text')?.value.trim() || ''
+      };
+      await persistEventSettings(ev, ev.enabled ? 'ইভেন্ট সফলভাবে চালু ও সেভ হয়েছে!' : 'ইভেন্ট সম্পূর্ণ বন্ধ করা হয়েছে।');
+    };
+
+    function spawnDOMCelebrationOnce(ev, durationSec) {
+      const layer = document.getElementById('event-fx-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      layer.style.opacity = '1';
+      const counts = {
+        light: { balloons: 6, confetti: 26, sparkles: 14 },
+        medium: { balloons: 10, confetti: 46, sparkles: 24 },
+        festive: { balloons: 15, confetti: 72, sparkles: 36 }
+      }[ev.intensity] || { balloons: 10, confetti: 46, sparkles: 24 };
+
+      const colors = ['#D4AF37', '#F3D98E', '#E05A6D', '#2D9C7A', '#4F7FD9', '#FFFFFF', '#F59E0B', '#A855F7'];
+
+      if (ev.balloons) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < counts.balloons; i++) {
+          const b = document.createElement('div');
+          const col = colors[i % colors.length];
+          const w = 28 + Math.round(Math.random() * 18);
+          const h = Math.round(w * 1.24);
+          const dur = Math.min(durationSec - 0.5, 4.5 + Math.random() * 2.2);
+          const delay = Math.random() * 1.2;
+          b.className = 'haven-balloon';
+          b.style.cssText = `left:${Math.round(4 + Math.random() * 88)}%;width:${w}px;height:${h}px;background:${col};--bcol:${col};--dur:${dur.toFixed(1)}s;--delay:${delay.toFixed(2)}s;--sway:${Math.round((Math.random() * 44) - 22)}px;`;
+          frag.appendChild(b);
+        }
+        layer.appendChild(frag);
+      }
+
+      if (ev.confetti) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < counts.confetti; i++) {
+          const c = document.createElement('div');
+          const col = colors[(i * 3) % colors.length];
+          const w = 5 + Math.round(Math.random() * 5);
+          const h = 8 + Math.round(Math.random() * 8);
+          const dur = Math.min(durationSec - 0.4, 3.6 + Math.random() * 2.4);
+          const delay = Math.random() * 1.3;
+          c.className = 'haven-confetti';
+          c.style.cssText = `left:${Math.round(Math.random() * 96)}%;width:${w}px;height:${h}px;background:${col};--dur:${dur.toFixed(1)}s;--delay:${delay.toFixed(2)}s;--drift:${Math.round((Math.random() * 80) - 40)}px;`;
+          frag.appendChild(c);
+        }
+        layer.appendChild(frag);
+      }
+
+      if (ev.sparkles) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < counts.sparkles; i++) {
+          const s = document.createElement('div');
+          const sz = 10 + Math.round(Math.random() * 14);
+          const dur = 1.8 + Math.random() * 1.6;
+          const delay = Math.random() * Math.max(1, durationSec - 3.2);
+          s.className = 'haven-sparkle';
+          s.style.cssText = `left:${Math.round(5 + Math.random() * 90)}%;top:${Math.round(8 + Math.random() * 76)}%;width:${sz}px;height:${sz}px;--dur:${dur.toFixed(2)}s;--delay:${delay.toFixed(2)}s;`;
+          frag.appendChild(s);
+        }
+        layer.appendChild(frag);
+      }
+      layer.classList.remove('hidden');
+    }
+
+    function burstFirework(width, height) {
+      const palettes = [
+        ['#F3D98E', '#D4AF37', '#FFFFFF'],
+        ['#FF7A8A', '#FFD166', '#FFFFFF'],
+        ['#6EE7B7', '#F3D98E', '#38BDF8'],
+        ['#C084FC', '#F9A8D4', '#FEF08A']
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      const cx = width * (0.14 + Math.random() * 0.72);
+      const cy = height * (0.12 + Math.random() * 0.42);
+      const count = 26 + Math.floor(Math.random() * 14);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.18);
+        const speed = 1.6 + Math.random() * 3.4;
+        fxParticles.push({
+          x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          alpha: 1, decay: 0.015 + Math.random() * 0.012,
+          radius: 1.8 + Math.random() * 1.9, color: pal[i % pal.length]
+        });
+      }
+    }
+
+    function startFireworksCanvasOnce(ev, durationMs) {
+      const canvas = document.getElementById('event-fireworks-canvas');
+      if (!canvas) return;
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const resize = () => {
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      if (fxResizeHandler) window.removeEventListener('resize', fxResizeHandler);
+      fxResizeHandler = resize;
+      window.addEventListener('resize', fxResizeHandler);
+      fxParticles = [];
+
+      const intervalMs = { light: 1400, medium: 900, festive: 600 }[ev.intensity] || 900;
+      const stopSpawningAt = Date.now() + Math.max(1800, durationMs - 2200);
+      clearInterval(fxFireworkTimer);
+      burstFirework(window.innerWidth, window.innerHeight);
+      fxFireworkTimer = setInterval(() => {
+        if (!fxActive || Date.now() >= stopSpawningAt) {
+          clearInterval(fxFireworkTimer);
+          fxFireworkTimer = null;
+          return;
+        }
+        burstFirework(window.innerWidth, window.innerHeight);
+        if (ev.intensity === 'festive' && Math.random() > 0.45) {
+          setTimeout(() => { if (fxActive && Date.now() < stopSpawningAt) burstFirework(window.innerWidth, window.innerHeight); }, 240);
+        }
+      }, intervalMs);
+
+      const tick = () => {
+        if (!fxActive) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.20)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.alpha -= p.decay;
+          if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color; ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        fxRafId = requestAnimationFrame(tick);
+      };
+      if (fxRafId) cancelAnimationFrame(fxRafId);
+      fxRafId = requestAnimationFrame(tick);
+    }
+
+    function playOneShotCelebrationFX(ev) {
+      stopCelebrationFX(false);
+      if (!ev.balloons && !ev.confetti && !ev.fireworks && !ev.sparkles) return;
+      const durationSec = Math.max(5, Math.min(20, Number(ev.fxDuration || 8)));
+      const durationMs = durationSec * 1000;
+      fxActive = true;
+      fxHasFinishedOnce = false;
+      if (ev.balloons || ev.confetti || ev.sparkles) spawnDOMCelebrationOnce(ev, durationSec);
+      if (ev.fireworks) startFireworksCanvasOnce(ev, durationMs);
+      updateFXTogglePill(ev);
+
+      fxEndTimer = setTimeout(() => {
+        const layer = document.getElementById('event-fx-layer');
+        if (layer) layer.style.opacity = '0';
+        clearInterval(fxFireworkTimer);
+        fxFireworkTimer = null;
+        fxHideTimer = setTimeout(() => {
+          stopCelebrationFX(false);
+          fxHasFinishedOnce = true;
+          updateFXTogglePill(getActiveEventConfig());
+        }, 900);
+      }, durationMs);
+    }
+
+    window.stopCelebrationFX = (markDone = false) => {
+      fxActive = false;
+      clearTimeout(fxEndTimer); fxEndTimer = null;
+      clearTimeout(fxHideTimer); fxHideTimer = null;
+      clearInterval(fxFireworkTimer); fxFireworkTimer = null;
+      if (fxResizeHandler) { window.removeEventListener('resize', fxResizeHandler); fxResizeHandler = null; }
+      if (fxRafId) { cancelAnimationFrame(fxRafId); fxRafId = null; }
+      fxParticles = [];
+      const layer = document.getElementById('event-fx-layer');
+      if (layer) { layer.innerHTML = ''; layer.style.opacity = '1'; layer.classList.add('hidden'); }
+      const canvas = document.getElementById('event-fireworks-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.add('hidden');
+      }
+      if (markDone) {
+        fxHasFinishedOnce = true;
+        updateFXTogglePill(getActiveEventConfig());
+      }
+    };
+
+    window.previewCelebrationFX = () => {
+      const ev = {
+        balloons: !!document.getElementById('ev-balloons')?.checked,
+        confetti: !!document.getElementById('ev-confetti')?.checked,
+        fireworks: !!document.getElementById('ev-fireworks')?.checked,
+        sparkles: !!document.getElementById('ev-sparkles')?.checked,
+        intensity: document.getElementById('ev-intensity')?.value || 'medium',
+        fxDuration: Number(document.getElementById('ev-fx-duration')?.value || 8)
+      };
+      if (!ev.balloons && !ev.confetti && !ev.fireworks && !ev.sparkles) {
+        showToast('কমপক্ষে একটি অ্যানিমেশন সিলেক্ট করুন!');
+        return;
+      }
+      playOneShotCelebrationFX(ev);
+      showToast(`প্রিভিউ চলছে (${ev.fxDuration} সেকেন্ড পর আপনাআপনি বন্ধ হবে)...`);
+    };
+
+    function updateFXTogglePill(ev) {
+      const pill = document.getElementById('event-fx-toggle-btn');
+      if (!pill) return;
+      const hasAnyFX = ev.enabled && (ev.balloons || ev.confetti || ev.fireworks || ev.sparkles);
+      const arrived = Date.now() >= parseEventTargetMs(ev.targetDate);
+      const eligible = hasAnyFX && (ev.triggerMode === 'always' || arrived);
+      pill.classList.toggle('hidden', !eligible);
+      if (eligible) {
+        pill.textContent = fxActive ? '✕ FX বন্ধ' : 'আবার উদযাপন';
+      }
+    }
+
+    window.toggleVisitorEventFX = () => {
+      const ev = getActiveEventConfig();
+      if (!ev.enabled) { stopCelebrationFX(false); updateFXTogglePill(ev); return; }
+      if (fxActive) stopCelebrationFX(true);
+      else playOneShotCelebrationFX(ev);
+    };
+
+    function buildHeaderTimerChip(ev) {
+      const diff = parseEventTargetMs(ev.targetDate) - Date.now();
+      if (diff <= 0) {
+        return `<span class="shrink-0 bg-gold text-espresso text-[9px] font-bold px-2 py-0.5 rounded-full">লাইভ!</span>`;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      return `<span class="countdown-box shrink-0 bg-ivory/15 border border-gold/40 text-gold-light text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full">${d}d ${pad2(h)}:${pad2(m)}:${pad2(s)}</span>`;
+    }
+
+    function renderEventHeaderStrip(ev) {
+      const strip = document.getElementById('event-header-strip');
+      if (!strip) return;
+      if (!ev.enabled) {
+        strip.classList.add('hidden');
+        strip.innerHTML = '';
+        syncStickyHeaderOffset();
+        return;
+      }
+      const diff = parseEventTargetMs(ev.targetDate) - Date.now();
+      const textMain = (diff <= 0 && ev.greeting) ? ev.greeting : [ev.title, ev.sub].filter(Boolean).join(' — ');
+      const badge = ev.badge ? `<span class="shrink-0 bg-gold text-espresso text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">${esc(ev.badge)}</span>` : '';
+      const timer = ev.showCountdown ? `<span id="ev-header-timer-slot">${buildHeaderTimerChip(ev)}</span>` : '';
+      const promo = (!hasEventBoxContent(ev) && ev.promoCode)
+        ? `<button type="button" onclick="copyEventPromo('${esc(ev.promoCode)}')" class="shrink-0 bg-gold/20 border border-gold/60 text-gold-light text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full">${esc(ev.promoCode)}</button>`
+        : '';
+
+      if (!textMain && !badge && !timer && !promo) {
+        strip.classList.add('hidden');
+        strip.innerHTML = '';
+        syncStickyHeaderOffset();
+        return;
+      }
+      const needsMarquee = textMain.length > 34;
+      strip.classList.remove('hidden');
+      strip.innerHTML = `
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+            ${badge}
+            <div class="min-w-0 flex-1 overflow-hidden">
+              ${needsMarquee
+                ? `<div class="ev-marquee-track text-[11px] font-semibold text-gold-light"><span class="pr-8">${esc(textMain)}</span><span class="pr-8">${esc(textMain)}</span></div>`
+                : `<span class="truncate block text-[11px] font-semibold text-gold-light">${esc(textMain)}</span>`}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">${timer}${promo}</div>
+        </div>`;
+      syncStickyHeaderOffset();
+    }
+
+    function buildEventOfferBoxMarkup(ev, isModal = false) {
+      const imgs = (ev.boxImages || []).filter(Boolean);
+      if (evBoxSlideIdx >= imgs.length) evBoxSlideIdx = 0;
+      const curImg = imgs[evBoxSlideIdx] || '';
+      const offer = String(ev.offerBadge || '').trim();
+      const title = String(ev.boxTitle || '').trim();
+      const text = String(ev.boxText || '').trim();
+      const promo = String(ev.promoCode || '').trim().toUpperCase();
+      const cta = String(ev.ctaText || '').trim();
+
+      return `
+        <div class="relative bg-espresso text-ivory ${isModal ? '' : 'rounded-2xl border border-gold/50 shadow-xl'} overflow-hidden">
+          <button type="button" onclick="dismissEventBox()" aria-label="বন্ধ করুন"
+            class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/65 hover:bg-red-600 text-white border border-white/30 flex items-center justify-center text-sm font-bold shadow-lg active:scale-90 transition">
+            ✕
+          </button>
+
+          ${curImg ? `
+            <div class="relative bg-espresso-light">
+              <img src="${esc(curImg)}" onclick="openLightbox('${esc(curImg)}', '${esc(title || ev.title || 'Event')}')" alt="Event" class="w-full max-h-60 object-contain mx-auto cursor-zoom-in block">
+              ${imgs.length > 1 ? `
+                <button type="button" onclick="stepEventBoxSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/60 text-gold-light font-bold text-xs">‹</button>
+                <button type="button" onclick="stepEventBoxSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/60 text-gold-light font-bold text-xs">›</button>
+                <div class="absolute bottom-2 inset-x-0 flex justify-center gap-1.5">
+                  ${imgs.map((_, i) => `<span class="h-1.5 rounded-full transition-all ${i === evBoxSlideIdx ? 'w-4 bg-gold' : 'w-1.5 bg-white/60'}"></span>`).join('')}
+                </div>` : ''}
+            </div>` : ''}
+
+          ${(offer || title || text || promo || cta) ? `
+            <div class="p-4 space-y-2.5 pr-11">
+              ${offer ? `<span class="inline-block bg-gold text-espresso text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">${esc(offer)}</span>` : ''}
+              ${title ? `<h2 class="text-base font-bold text-ivory leading-snug">${esc(title)}</h2>` : ''}
+              ${text ? `<p class="text-xs text-ivory/85 leading-relaxed whitespace-pre-line">${esc(text)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                ${promo ? `<button type="button" onclick="copyEventPromo('${esc(promo)}')" class="bg-gold/15 hover:bg-gold hover:text-espresso border border-gold/70 text-gold-light text-xs font-mono font-bold px-3 py-1.5 rounded-xl transition">কোড: ${esc(promo)}</button>` : ''}
+                ${cta ? `<button type="button" onclick="dismissEventBox(); document.getElementById('product-grid')?.scrollIntoView({behavior:'smooth'});" class="haven-btn-accent text-xs font-bold px-4 py-1.5 rounded-xl shadow">${esc(cta)} →</button>` : ''}
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+
+    function renderEventBoxUI(ev) {
+      const inlineBox = document.getElementById('event-2027-banner');
+      const modal = document.getElementById('event-offer-modal');
+      const modalBody = document.getElementById('event-offer-modal-body');
+
+      if (!hasEventBoxContent(ev) || eventBoxDismissed) {
+        if (inlineBox) { inlineBox.classList.add('hidden'); inlineBox.innerHTML = ''; }
+        if (modal) modal.classList.add('hidden');
+        return;
+      }
+      if (ev.boxMode === 'popup' && modal && modalBody) {
+        if (inlineBox) { inlineBox.classList.add('hidden'); inlineBox.innerHTML = ''; }
+        modalBody.innerHTML = buildEventOfferBoxMarkup(ev, true);
+        modal.classList.remove('hidden');
+      } else if (inlineBox) {
+        if (modal) modal.classList.add('hidden');
+        inlineBox.innerHTML = buildEventOfferBoxMarkup(ev, false);
+        inlineBox.classList.remove('hidden');
+      }
+    }
+
+    function renderEvent2027UI() {
+      const ev = getActiveEventConfig();
+      updateEventStatusBadge(ev);
+      renderEventHeaderStrip(ev);
+      renderEventBoxUI(ev);
+      clearInterval(eventCountdownTimer);
+
+      if (ev.enabled) {
+        eventCountdownTimer = setInterval(() => {
+          const curEv = getActiveEventConfig();
+          if (!curEv.enabled) { clearInterval(eventCountdownTimer); return; }
+          if (curEv.showCountdown) {
+            const slot = document.getElementById('ev-header-timer-slot');
+            if (slot) slot.innerHTML = buildHeaderTimerChip(curEv);
+          }
+          const arrivedNow = Date.now() >= parseEventTargetMs(curEv.targetDate);
+          const sig = `${curEv.updatedAt || 0}|${curEv.triggerMode}`;
+          if (curEv.triggerMode === 'onArrive' && arrivedNow && lastAutoPlayedEvSig !== sig) {
+            lastAutoPlayedEvSig = sig;
+            playOneShotCelebrationFX(curEv);
+          }
+        }, 1000);
+      }
+
+      const arrived = Date.now() >= parseEventTargetMs(ev.targetDate);
+      const hasAnyFX = ev.balloons || ev.confetti || ev.fireworks || ev.sparkles;
+      const shouldRunFX = ev.enabled && hasAnyFX && (ev.triggerMode === 'always' || arrived);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const evSig = `${ev.updatedAt || 0}|${ev.triggerMode}`;
+
+      if (!ev.enabled) {
+        stopCelebrationFX(false);
+        fxHasFinishedOnce = false;
+      } else if (shouldRunFX && !reduced && lastAutoPlayedEvSig !== evSig) {
+        lastAutoPlayedEvSig = evSig;
+        playOneShotCelebrationFX(ev);
+      }
+      updateFXTogglePill(ev);
+    }
 
     // ---------- ADMIN: SECURITY (SHA-256), BACKUP/RESTORE & RESET ----------
     window.changeAdminPassword = async () => {
@@ -4228,7 +5589,7 @@
 
     window.exportStoreBackupJSON = () => {
       const payload = {
-        version: '3.1',
+        version: '4.0',
         exportedAt: new Date().toISOString(),
         categories: state.categories,
         banners: state.banners,
@@ -4290,7 +5651,7 @@
             if (db) for (const cp of data.coupons) { try { await setDoc(doc(db, "coupons", cp.id || cp.code), cp); } catch (_) {} }
           }
           if (data.storeSettings) {
-            state.storeSettings = { ...DEFAULT_SETTINGS, ...data.storeSettings };
+            state.storeSettings = mergeStoreSettings(DEFAULT_SETTINGS, data.storeSettings);
             saveLocalCache('haven_settings', state.storeSettings);
             if (db) try { await setDoc(doc(db, "config", "storeSettings"), state.storeSettings); } catch (_) {}
           }
@@ -4363,6 +5724,7 @@
       if (sF && document.activeElement !== sF) sF.value = state.storeSettings.freeMin;
       const sW = document.getElementById('set-wa-number');
       if (sW && document.activeElement !== sW) sW.value = state.storeSettings.waNumber;
+      if (typeof populateAppearanceForm === 'function') populateAppearanceForm(false);
 
       // Category Dropdowns
       const catOptions = state.categories.map(c => `<option value="${esc(c.id)}">${esc(c.id)} (${esc(c.bn)})</option>`).join('');
@@ -4562,8 +5924,8 @@
           <div class="bg-white p-2.5 rounded-xl border flex justify-between items-center text-xs gap-2.5">
             ${b.image ? `<img src="${esc(b.image)}" class="w-12 h-12 rounded-lg object-contain bg-ivory-dark border shrink-0" alt="${esc(b.title)}">` : `<div class="w-12 h-12 rounded-lg bg-espresso text-gold text-[9px] flex items-center justify-center font-bold shrink-0">TXT</div>`}
             <div class="min-w-0 flex-1">
-              <p class="font-bold truncate">${esc(b.badge)} — ${esc(b.title)}</p>
-              <p class="text-[10px] text-espresso/60 truncate">${esc(b.sub)}</p>
+              <p class="font-bold truncate">${(b.badge || b.title) ? esc([b.badge, b.title].filter(Boolean).join(' — ')) : 'শুধু ছবির ব্যানার'}</p>
+              <p class="text-[10px] text-espresso/60 truncate">${esc(b.sub || `মোড: ${b.layout || 'auto'} • উচ্চতা: ${b.height || 'compact'}`)}</p>
             </div>
             <div class="flex gap-1 shrink-0">
               <button type="button" onclick="editBanner('${esc(b.id)}')" class="bg-gold/25 border border-gold px-2 py-1 rounded-lg font-bold text-[10px]">Edit</button>
@@ -4610,8 +5972,9 @@
       renderAdmin();
     }
 
-    // Boot v3.1
+    // Boot v4.0
     renderAll();
+    renderEvent2027UI();
     startBannerAutoPlay();
     initRealtimeFirebase();
   </script>
